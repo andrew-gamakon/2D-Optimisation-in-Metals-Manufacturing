@@ -14,6 +14,11 @@ dependencies = [
 dev = [
     "pytest",
 ]
+planning = [
+    "numpy",
+    # hff (Hyperspherical Fitness Functions) is not on PyPI: install it
+    # from the hff repository (`maturin develop --release`) or its wheel.
+]
 notebooks = [
     "ipykernel",
     "matplotlib",

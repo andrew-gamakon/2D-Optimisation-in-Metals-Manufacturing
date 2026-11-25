@@ -117,6 +117,25 @@ This is a single-instance illustration, not an aggregate benchmark result.
 The pilot inputs are synthetic. These results are not customer savings,
 manufacturing feasibility or production-readiness evidence.
 
+## Material-aware planning with HFF (extension)
+
+`cutting_benchmark.planning` adds several of the items listed above as
+not implemented: material grade and thickness matching, heat
+traceability for certified orders, an inventory of offcuts plus
+reusable remnant detection, kerf and edge margins, single-machine
+sequencing with changeovers, due dates and material cost. Plans are
+searched by an evolutionary loop and ranked with HFF-TrueNorth
+(Hyperspherical Fitness Functions), with Rectpack as the layout decoder
+and the shared validator checking every plan. See
+[docs/planning.md](docs/planning.md).
+
+```bash
+python -m pip install -e ".[planning]"   # plus the hff package
+python scripts/run_planning_benchmark.py
+```
+
+The sections below describe the original identical-sheet benchmark.
+
 ## Problem assumptions
 
 The implemented experiments use:
