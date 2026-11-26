@@ -183,10 +183,10 @@ def decode(problem, genome):
         key = lambda s: (s["min_due"], s["group_rank"], genome.stock_keys[s["stock"]])
     sheets.sort(key=key)
 
-    t = 0.0
+    t = problem.start_min
     changeovers = 0
     completion = {}
-    previous = None
+    previous = problem.initial_material
     for sheet in sheets:
         if previous is not None and sheet["material"] != previous:
             t += machine.changeover_min
@@ -202,7 +202,7 @@ def decode(problem, genome):
         "sheets": sheets,
         "unplaced": sorted(unplaced),
         "completion": completion,
-        "makespan_min": t,
+        "makespan_min": t - problem.start_min,
         "changeovers": changeovers,
     }
     plan["objectives"] = _objectives(problem, plan)

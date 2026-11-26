@@ -380,3 +380,123 @@ def plot_schedule(problem, plans, path=None):
     ax.set_title("Cutting-machine schedule (gaps = material changeovers)", loc="left")
     fig.tight_layout()
     return _save(fig, path)
+
+
+# ---------------------------------------------------------------- a day with changing orders
+
+POLICY_COLORS = {
+    "full budget": "#257de0",            # blue
+    "target: raw angle": "#f47230",      # orange
+    "target: Beta-CDF p": "#00b894",     # aqua
+    "target: TrueNorth p": "#f2a600",    # yellow
+    "target: reference z": "#6a4ce2",    # violet
+    "greedy re-plan": NEUTRAL,
+}
+SCORE_LABELS = {
+    "angle": "raw HFF angle θ (rad)",
+    "uniform_sphere": "ln p, Beta-CDF null",
+    "truenorth": "ln p, TrueNorth null",
+    "reference_z": "reference z (empirical null)",
+}
+# What a calibrated score reads for random plans: median, and best of 40.
+IDEAL = {
+    "uniform_sphere": (np.log(0.5), np.log(1 / 41)),
+    "truenorth": (np.log(0.5), np.log(1 / 41)),
+    "reference_z": (0.0, -2.25),  # E[min of 40 standard normals]
+}
+
+
+def plot_shift_dimensions(checkpoints_df, path=None):
+    """How many objectives the planner faces through the shift."""
+    apply_style()
+    df = checkpoints_df[checkpoints_df.policy == "full budget"]
+    fig, ax = plt.subplots(figsize=(8, 3.4))
+    for col, color, label in [("n_objectives", "#257de0", "all objectives (m)"),
+                              ("m_informative", "#f47230", "informative objectives")]:
+        for _, g in df.groupby("seed"):
+            ax.plot(g.checkpoint_min / 60, g[col], color=color, alpha=0.25, linewidth=1)
+        mean = df.groupby("checkpoint_min")[col].mean()
+        ax.plot(mean.index / 60, mean.values, color=color, linewidth=2.5, label=label, marker="o",
+                markersize=5, markeredgecolor=SURFACE)
+    for h in (1, 2, 3, 4):
+        ax.axvline(h, color=GRID, linewidth=1, zorder=0)
+    ax.text(2.5, ax.get_ylim()[1] * 0.97, "new orders arrive every hour", ha="center", va="top",
+            fontsize=8, color=INK_2)
+    ax.set_xlabel("hours into the shift")
+    ax.set_ylabel("objectives at re-plan")
+    ax.legend(loc="upper right")
+    ax.set_title("The problem's dimension changes all day", loc="left")
+    fig.tight_layout()
+    return _save(fig, path)
+
+
+def plot_null_calibration(calibration_df, path=None):
+    """Random plans scored at every re-plan: a calibrated score stays flat."""
+    apply_style()
+    fig, axes = plt.subplots(1, 4, figsize=(15, 3.6))
+    t = calibration_df.time_min / 60
+    for ax, score in zip(axes, SCORES_ORDER):
+        for stat, color, label in [("median", "#257de0", "median random plan"),
+                                   ("best", "#f47230", "best of 40 random plans")]:
+            col = f"{score}_{stat}"
+            ax.scatter(t, calibration_df[col], s=14, color=color, alpha=0.35, edgecolor="none")
+            mean = calibration_df.assign(h=(t * 2).round() / 2).groupby("h")[col].median()
+            ax.plot(mean.index, mean.values, color=color, label=label)
+        if score in IDEAL:
+            for v in IDEAL[score]:
+                ax.axhline(v, color=INK_2, linestyle="--", linewidth=1)
+            ax.text(0.99, 0.02, "dashed = ideal", transform=ax.transAxes, ha="right",
+                    fontsize=7, color=INK_2)
+        ax.set_title(SCORE_LABELS[score], loc="left", fontsize=10)
+        ax.set_xlabel("hours into the shift")
+    axes[0].legend(loc="upper left", fontsize=7)
+    fig.suptitle("Random plans at every re-plan — a score that means the same at every m stays flat",
+                 x=0.01, ha="left", fontsize=10, color=INK_2)
+    fig.tight_layout()
+    return _save(fig, path)
+
+
+SCORES_ORDER = ("angle", "uniform_sphere", "truenorth", "reference_z")
+
+
+def plot_policy_outcomes(outcomes_df, path=None,
+                         metrics=("evaluations", "weighted_tardiness_h", "late_orders", "material_cost")):
+    """End-of-day results per stopping policy (bars = mean, dots = seeds)."""
+    apply_style()
+    pretty = {"evaluations": "plans evaluated (compute)", **PRETTY}
+    policies = [p for p in POLICY_COLORS if p in set(outcomes_df.policy)]
+    fig, axes = plt.subplots(1, len(metrics), figsize=(3.6 * len(metrics), 0.42 * len(policies) + 1.6),
+                             sharey=True)
+    for ax, metric in zip(axes, metrics):
+        for i, p in enumerate(policies):
+            vals = outcomes_df.loc[outcomes_df.policy == p, metric]
+            ax.barh(i, vals.mean(), color=POLICY_COLORS[p], height=0.7)
+            ax.scatter(vals, [i] * len(vals), s=12, color=INK, zorder=3, alpha=0.6)
+            ax.text(vals.mean(), i, f" {vals.mean():,.0f}" if vals.mean() > 50 else f" {vals.mean():.1f}",
+                    va="center", fontsize=7, color=INK_2)
+        ax.set_title(pretty.get(metric, metric), loc="left", fontsize=10)
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks(range(len(policies)), policies)
+    axes[0].invert_yaxis()
+    fig.suptitle("End of shift: what each re-planning policy cost and delivered (lower is better)",
+                 x=0.01, ha="left", fontsize=10, color=INK_2)
+    fig.tight_layout()
+    return _save(fig, path)
+
+
+def plot_policy_generations(checkpoints_df, path=None):
+    """Search effort per re-plan for each target-based policy."""
+    apply_style()
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    for p, color in POLICY_COLORS.items():
+        if p == "greedy re-plan" or p not in set(checkpoints_df.policy):
+            continue
+        g = checkpoints_df[checkpoints_df.policy == p].groupby("checkpoint_min")["generations"].mean()
+        ax.plot(g.index / 60, g.values, color=color, label=p, marker="o", markersize=5,
+                markeredgecolor=SURFACE)
+    ax.set_xlabel("hours into the shift")
+    ax.set_ylabel("generations used (mean over seeds)")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    ax.set_title("Search effort per re-plan under a target fixed at the start of the day", loc="left")
+    fig.tight_layout()
+    return _save(fig, path)

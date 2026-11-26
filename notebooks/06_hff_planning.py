@@ -60,13 +60,59 @@ RESULTS = ROOT / "results" / "planning"
 RUN_FULL = False
 
 # %% [markdown]
-# ## 1. How HFF-TrueNorth scores a plan
+# ## 1. How HFF works
 #
-# Each objective is min-max normalised across the current population, so the
-# ideal plan (every objective at its population best) sits at the origin.
-# TrueNorth turns each plan into one number, its angle θ to that ideal. A
-# lower θ is better. The calculation costs O(MN) however many objectives
-# there are, and no weights are needed.
+# **Hyperspherical Fitness Functions** (HFF; Morgan, GECCO 2026; library at
+# [github.com/Gamakon/HFF](https://github.com/Gamakon/HFF), a Rust core with
+# Python and C bindings) solve a known problem in many-objective optimisation.
+# With more than a few objectives, almost every solution becomes
+# *non-dominated*: each is better than the others on *something*. Pareto
+# ranking then stops separating good solutions from bad ones. The usual
+# alternative, a weighted sum, needs someone to choose the weights, and those
+# weights have to change whenever the objectives do.
+#
+# HFF replaces both with geometry. For a population of N plans scored on m
+# objectives (all minimised):
+#
+# 1. **Normalise against the population.** Each objective is min-max scaled
+#    to [0, 1] across the current population: 0 is the best value any plan
+#    reached, 1 the worst. Scale differences disappear (pounds, hours,
+#    counts), and the scale moves with the search. Objectives that are
+#    constant across the population carry no information and are dropped.
+# 2. **The ideal point is the origin.** A plan at x = (0, …, 0) would be
+#    best on every objective at once.
+# 3. **Lift onto a hypersphere (TrueNorth).** Each normalised vector x is
+#    mapped to a point on the unit sphere in m + 1 dimensions, using an
+#    extra "energy" coordinate e = 1 − ‖x‖²/m. The ideal plan maps to the
+#    north pole (0, …, 0, 1).
+# 4. **Score by angle.** A plan's fitness is its angle to the pole,
+#    θ = arccos(1 − ‖x‖²/m), in [0°, 90°]. 0° is the ideal; lower is
+#    better.
+#
+# θ grows with the *mean squared distance from the best value on every
+# objective*. A plan can't buy a low angle by excelling at one objective
+# and neglecting the others, which is why HFF protects the weakest
+# objective. It needs **no weights**, gives a total ordering, costs **O(MN)**
+# (one dot product per plan), and works unchanged whether m is 5 or 500.
+#
+# **Making scores comparable across m.** Within one population, the angle
+# is all you need. Across *different* objective counts (orders arriving
+# mid-shift, for example), a raw angle drifts. HFF can convert an angle
+# into **ln P(Θ ≤ θ)**: how likely a *random* plan is to be at least this
+# close to the ideal. The probability needs a null that matches the
+# geometry:
+#
+# - The Beta-CDF I_{sin²θ}((m−1)/2, ½) fits uniformly spread directions.
+#   That is right for the HIGD set metric, but it drifts with m on TrueNorth
+#   angles.
+# - The TrueNorth null, Φ((1 − cos θ − 1/3) / √(4/(45m))), comes from
+#   1 − cos θ being the mean of m squared normalised objectives. It is
+#   available as `hff.calculate_angle_significance(..., null="truenorth")`.
+#
+# Section 4 tests both on a simulated day of changing orders.
+#
+# The picture below shows the two-objective case: equal-angle contours are
+# arcs around the ideal, and the chosen plan is the one closest to it.
 
 # %%
 viz.plot_hff_geometry();
@@ -224,7 +270,101 @@ assert all(validate_plan(problem, p)["layout_valid"] for p in plans.values())
 print("All plans valid: no overlaps, kerf and margins kept, material matched.")
 
 # %% [markdown]
-# ## 4. Takeaways
+# ## 4. A day with changing orders
+#
+# Real shops re-plan through the day. In this simulation:
+#
+# - **Orders arrive.** The shift starts with 6 orders, and about 10 more
+#   arrive every hour for the first four hours.
+# - **Work in progress is locked in.** At each hourly re-plan, sheets
+#   already being cut are committed.
+# - **The rest is re-planned warm.** Everything else is re-planned from the
+#   current time, carrying the previous search population forward.
+#
+# Every open order is its own lateness objective, so **the number of
+# objectives rises and falls through the day**. The question is whether a
+# quality score means the same thing at m = 10 as at m = 40.
+#
+# The results come from `scripts/run_shift_experiment.py` (4 simulated
+# shifts, about 4 minutes on 4 cores) and are loaded here.
+
+# %%
+shift_cp = pd.read_csv(RESULTS / "shift_checkpoints.csv")
+shift_out = pd.read_csv(RESULTS / "shift_outcomes.csv")
+shift_cal = pd.read_csv(RESULTS / "shift_calibration.csv")
+viz.plot_shift_dimensions(shift_cp);
+
+# %% [markdown]
+# ### Which score survives a change in m?
+#
+# At every re-plan, batches of **random** plans were scored. None of them
+# is genuinely better than another, so a score that means the same at every
+# m should read the same all day. The dashed lines show where a calibrated
+# score should sit: median p = ½ and best of 40 ≈ 1/41 (z: 0 and −2.25).
+#
+# - **Raw angle:** drifts with m.
+# - **Beta-CDF null:** drifts badly. The best random plan looks about 20
+#   nats (a factor of roughly 10⁸) more "significant" at the 4-hour peak
+#   than at the start.
+# - **TrueNorth null:** much better, but it still overstates quality while
+#   the backlog builds. Lateness objectives are mostly zero and move
+#   together (plans make the same orders late), which breaks its
+#   independent-uniform assumption.
+# - **Reference z (empirical null):** flat all day. At each re-plan, 40
+#   random plans fix the scale, and a plan is scored by how many standard
+#   deviations closer to the ideal it is than they are.
+
+# %%
+viz.plot_null_calibration(shift_cal);
+
+# %%
+(shift_cal[["uniform_sphere_best", "truenorth_best", "reference_z_best"]]
+ .agg(["mean", "std", "min", "max"]).round(2))
+
+# %% [markdown]
+# ### Does it matter for decisions?
+#
+# Each policy fixes a "good enough" target once, from the first re-plan of
+# the day, and stops every later re-plan when the top plan reaches it.
+# They are compared with running the full budget every time and with
+# re-planning by the greedy rule.
+
+# %%
+viz.plot_policy_generations(shift_cp);
+
+# %%
+viz.plot_policy_outcomes(shift_out);
+
+# %%
+shift_out.groupby("policy")[["evaluations", "weighted_tardiness_h", "late_orders",
+                             "material_cost", "heat_mixes", "finish_h"]].mean().round(1)
+
+# %% [markdown]
+# **Reading it:**
+#
+# - **Raw angle:** the target becomes unreachable as m grows, so the search
+#   runs almost the full budget all day.
+# - **Beta-CDF and TrueNorth targets:** these are "reached" almost
+#   immediately once m grows, because the scores inflate with m. Re-plans
+#   stop after 3 generations, which saves about 90% of compute but costs
+#   about 14% more weighted tardiness.
+# - **Reference z:** search effort adapts. More generations go in while the
+#   backlog builds and fewer afterwards. It used **a third of the compute**
+#   for about the same weighted tardiness (310 h vs 308 h) and material
+#   cost, though with more late orders (23.8 vs 20.2).
+# - **HFF re-planning vs greedy re-planning:** every HFF policy beats the
+#   greedy rule. The full-budget run has 15% less weighted tardiness, 13
+#   fewer late orders and 4% lower material cost.
+#
+# These are 4 simulated shifts, so treat this as a direction, not proof. The
+# general lesson holds, though: **when the number of objectives changes,
+# judge plans against a null fitted to the current problem.** The
+# closed-form TrueNorth null is a fast approximation and far better than the
+# Beta-CDF, but on skewed, correlated objectives like lateness the
+# empirical reference is what keeps a target meaningful all day.
+
+# %% [markdown]
+# ## 5. Takeaways
 #
 # 1. **Multi-objective planning beats single-objective planning.** Planning
 #    on cost alone saves a little material and gives up a lot of on-time
@@ -236,9 +376,14 @@ print("All plans valid: no overlaps, kerf and margins kept, material matched.")
 # 3. **HFF consistently protects the weakest objective.** It has the lowest
 #    worst-case regret in both settings. That matters for automated
 #    planning, where no human reviews each plan.
-# 4. **Keep business rules outside the angle.** Hard rules (all parts
+# 4. **HFF adapts mid-shift without reconfiguration.** Orders come and go,
+#    objectives are added and dropped, and the search carries on warm. To
+#    compare quality across those changes, score against a null fitted to
+#    the current problem (the empirical reference), not a raw angle or the
+#    Beta-CDF.
+# 5. **Keep business rules outside the angle.** Hard rules (all parts
 #    placed, sheet count, optionally traceability) go in `tiers`, and HFF
 #    ranks what remains.
 #
-# The data is synthetic, with one search seed per method; the next step is
-# real orders and repeated seeds.
+# The data is synthetic: one search seed per method in sections 2–3, and 4
+# shifts in section 4. The next step is real orders and more seeds.

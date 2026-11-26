@@ -112,3 +112,57 @@ regret; lower is better.
   in the many-objective setting.
 - **Evidence:** 10 synthetic instances with one seed per method, and no
   significance testing.
+
+## A day with changing orders (rolling re-planning)
+
+`cutting_benchmark.planning.rolling` re-plans hourly through a simulated
+shift:
+
+- **Orders arrive** through the morning: 6 at the start, then about 10
+  every hour.
+- **Sheets already started are committed.**
+- **The rest is re-planned** from the current time, warm-starting from the
+  previous search population.
+
+With per-order lateness, the number of objectives rises from 14 to about
+40 and falls back to about 15. To reproduce:
+
+```bash
+python scripts/run_shift_experiment.py   # 4 shifts, ~4 min on 4 cores
+python scripts/make_shift_figures.py     # figures 09-12 in docs/figures/planning/
+```
+
+**Calibration.** Batches of random plans were scored at every re-plan; a
+score that means the same at every m stays flat. The table shows
+best-of-40 random plans across the day, with the ideal given in each
+column.
+
+| Score | Range through the day | Std | Ideal |
+|---|---|---|---|
+| ln p, Beta-CDF null | −6 to −33 | 7.5 | −3.7 |
+| ln p, TrueNorth null | −1.5 to −14 | 3.1 | −3.7 |
+| reference z (empirical null) | −1.4 to −2.5 | 0.36 | −2.25 |
+
+**Stopping policies.** Each target was fixed at the first re-plan and used
+all day. Means over 4 shifts:
+
+| Policy | Plans evaluated | Weighted tardiness (h) | Late orders | Material cost |
+|---|---|---|---|---|
+| full budget (60 generations) | 22,320 | 308 | 20.2 | 13,083 |
+| target: reference z | 7,420 | 310 | 23.8 | 13,032 |
+| target: TrueNorth p | 2,740 | 352 | 20.0 | 12,837 |
+| target: Beta-CDF p | 2,380 | 352 | 20.5 | 12,839 |
+| target: raw angle | 18,140 | 342 | 22.2 | 12,916 |
+| greedy re-plan | 9 | 363 | 33.0 | 13,609 |
+
+- **Raw angle:** its target becomes unreachable as m grows, so the search
+  runs nearly the full budget.
+- **Beta-CDF and TrueNorth:** their targets are met trivially at high m
+  and stop too early, costing about 14% more tardiness.
+- **Reference z:** search effort adapts, using a third of the compute for
+  similar tardiness and cost, though with more late orders.
+- **HFF vs greedy re-planning:** every HFF policy beats greedy
+  re-planning.
+
+Constant objectives are dropped before scoring (rankings are unchanged).
+The evidence is 4 simulated shifts, so treat this as directional.

@@ -137,3 +137,88 @@ def test_scalarisers_agree_on_a_dominating_row():
     F = np.array([[1.0, 1.0, 1.0], [2.0, 3.0, 2.0], [3.0, 2.0, 4.0]])
     for method in ("hff", "weighted_sum", 0):
         assert int(np.argmin(scalarise(F, method))) == 0
+
+
+def test_optimiser_works_with_hff_lacking_angle_significance(monkeypatch):
+    pytest.importorskip("hff")
+    import types
+
+    import hff as real
+    from cutting_benchmark.planning import hff_optimizer
+
+    old = types.SimpleNamespace(calculate_fitness_hf1_enhanced=real.calculate_fitness_hf1_enhanced)
+    monkeypatch.setattr(hff_optimizer, "_hff", lambda: old)
+    problem = make_planning_problem(1, 4)
+    result = hff_optimizer.optimise_plan(problem, population_size=8, generations=2)
+    assert "angle" in result["history"][-1] and "truenorth" not in result["history"][-1]
+    with pytest.raises(ImportError):
+        hff_optimizer.optimise_plan(problem, population_size=8, generations=2,
+                                    stop_rule=("truenorth", -5.0))
+
+
+def test_rolling_shift_commits_every_part_and_respects_time():
+    pytest.importorskip("hff")
+    from cutting_benchmark.planning.rolling import make_shift_scenario, simulate_shift
+
+    full, release = make_shift_scenario(0, n_orders=8, initial_orders=3, checkpoints=(0, 60))
+    result = simulate_shift(full, release, checkpoints=(0, 60, 120), max_generations=3,
+                            population_size=8)
+    assert result["outcome"]["unplaced_parts"] == 0
+    sheets = result["committed"]
+    assert all(a["end_min"] <= b["start_min"] + 1e-9 for a, b in zip(sheets, sheets[1:]))
+    for s in sheets:  # nothing is cut before its order was released
+        assert all(release[p.order_id] <= s["start_min"] + 1e-9 for p in s["parts"])
+    ms = [c["n_objectives"] for c in result["checkpoints"]]
+    assert len(ms) >= 2
+
+
+def test_dropping_constant_columns_keeps_hff_ranking():
+    pytest.importorskip("hff")
+    import numpy as np
+    from cutting_benchmark.planning.hff_optimizer import hff_truenorth, scalarise
+
+    rng = np.random.default_rng(0)
+    F = rng.random((30, 6))
+    F_const = np.column_stack([F, np.full(30, 7.0), np.zeros(30)])
+    with_const = hff_truenorth(F_const)          # what hff sees without the fix
+    dropped = scalarise(F_const, "hff")          # the fix
+    np.testing.assert_allclose(dropped, hff_truenorth(F))
+    assert (np.argsort(with_const) == np.argsort(dropped)).all()
+
+
+def test_reference_frame_centres_random_plans_and_rewards_good_ones():
+    pytest.importorskip("hff")
+    import random
+
+    import numpy as np
+    from cutting_benchmark.planning.hff_optimizer import ReferenceFrame, _random_genome, optimise_plan
+
+    problem = make_planning_problem(3, 10)
+    names = objective_names(problem, "per_order")
+    rng = random.Random(1)
+    sample = [decode(problem, _random_genome(problem, rng))["objectives"] for _ in range(60)]
+    frame = ReferenceFrame(sample, names)
+    z_ref = frame.z(sample, names)
+    assert abs(z_ref.mean()) < 1e-9 and abs(z_ref.std() - 1) < 1e-9
+    fresh = [decode(problem, _random_genome(problem, rng))["objectives"] for _ in range(60)]
+    assert abs(np.median(frame.z(fresh, names))) < 0.7
+    result = optimise_plan(problem, population_size=16, generations=10, lateness="per_order",
+                           stop_rule=("reference_z", -2.0), reference_size=40)
+    assert result["history"][-1]["reference_z"] < 0
+
+
+def test_shift_experiment_smoke(monkeypatch):
+    pytest.importorskip("hff")
+    from cutting_benchmark.planning import shift_experiment as se
+    from cutting_benchmark.planning.rolling import make_shift_scenario
+
+    monkeypatch.setattr(se, "scenario", lambda seed: make_shift_scenario(
+        seed, n_orders=8, initial_orders=3, checkpoints=(0, 60)))
+    monkeypatch.setattr(se, "CHECKPOINTS", (0, 60, 120))
+    cps, outs, cal, tgt = se.run_shift_experiment(
+        seeds=(0,), max_generations=4, calib_generation=2, n_populations=2, workers=1)
+    assert set(outs.policy) == set(se.POLICIES)
+    assert (outs.unplaced_parts == 0).all()
+    assert {"truenorth_best", "reference_z_median", "m_informative"} <= set(cal.columns)
+    greedy = outs.set_index("policy").loc["greedy re-plan", "evaluations"]
+    assert greedy == cps[cps.policy == "greedy re-plan"].shape[0]

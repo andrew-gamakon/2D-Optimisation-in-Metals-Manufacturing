@@ -92,6 +92,10 @@ class PlanningProblem:
     stock: tuple
     machine: Machine
     rotation: bool = True
+    # Rolling re-planning: the machine is free from start_min, and the last
+    # material it cut (for changeover counting) is initial_material.
+    start_min: float = 0.0
+    initial_material: tuple = None
 
     @property
     def materials(self):
@@ -113,6 +117,8 @@ def problem_to_dict(problem):
     return {
         "problem_id": problem.problem_id,
         "rotation": problem.rotation,
+        "start_min": problem.start_min,
+        "initial_material": problem.initial_material,
         "machine": {
             **asdict(problem.machine),
             "cut_speed_mm_per_min": {
@@ -135,6 +141,8 @@ def problem_from_dict(data):
     return PlanningProblem(
         problem_id=data["problem_id"],
         rotation=data["rotation"],
+        start_min=data.get("start_min", 0.0),
+        initial_material=tuple(data["initial_material"]) if data.get("initial_material") else None,
         machine=Machine(**machine),
         parts=tuple(PlanPart(**p) for p in data["parts"]),
         stock=tuple(StockItem(**s) for s in data["stock"]),
