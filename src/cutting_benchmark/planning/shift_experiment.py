@@ -3,11 +3,8 @@
 For each simulated shift (orders arriving every hour through the morning,
 so the number of objectives rises and then falls):
 
-1. Calibration. At every re-plan, score batches of *random* plans. No plan
-   is genuinely better than another, so a well-calibrated score should
-   read the same at every m. Compared: raw HFF angle, ln p under the
-   uniform-sphere (Beta-CDF) null, ln p under the TrueNorth null, and the
-   empirical reference z-score.
+1. Reference scores. At every re-plan, score batches of *random* plans with
+   the raw HFF angle and with the empirical reference z-score.
 
 2. Stopping policies. A quality target is fixed once, from the first
    re-plan of the day, and used to stop every later re-plan. The question
@@ -34,12 +31,10 @@ from cutting_benchmark.planning.rolling import make_shift_scenario, simulate_shi
 
 ARRIVALS = (0, 60, 120, 180, 240)
 CHECKPOINTS = (0, 60, 120, 180, 240, 300, 360, 420, 480)
-SCORES = ("angle", "uniform_sphere", "truenorth", "reference_z")
+SCORES = ("angle", "reference_z")
 POLICIES = {
     "full budget": None,
     "target: raw angle": "angle",
-    "target: Beta-CDF p": "uniform_sphere",
-    "target: TrueNorth p": "truenorth",
     "target: reference z": "reference_z",
     "greedy re-plan": "greedy",
 }
@@ -55,8 +50,6 @@ def random_baseline(problem, n_populations=15, population_size=40, seed=0):
     Returns median-over-populations of each population's median and best
     score, for every score type, plus m (all objectives) and m_informative.
     """
-    import hff
-
     names = objective_names(problem, "per_order")
     rng = random.Random(seed)
     ref = ReferenceFrame(
@@ -73,8 +66,6 @@ def random_baseline(problem, n_populations=15, population_size=40, seed=0):
         theta = hff_truenorth(F[:, keep])
         per = {
             "angle": theta,
-            "uniform_sphere": hff.calculate_angle_significance(theta, m, null="uniform_sphere"),
-            "truenorth": hff.calculate_angle_significance(theta, m, null="truenorth"),
             "reference_z": ref.z(rows, names),
         }
         for k, v in per.items():

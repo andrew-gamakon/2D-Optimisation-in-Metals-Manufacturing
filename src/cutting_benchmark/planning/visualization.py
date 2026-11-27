@@ -387,23 +387,14 @@ def plot_schedule(problem, plans, path=None):
 POLICY_COLORS = {
     "full budget": "#257de0",            # blue
     "target: raw angle": "#f47230",      # orange
-    "target: Beta-CDF p": "#00b894",     # aqua
-    "target: TrueNorth p": "#f2a600",    # yellow
     "target: reference z": "#6a4ce2",    # violet
     "greedy re-plan": NEUTRAL,
 }
 SCORE_LABELS = {
     "angle": "raw HFF angle θ (rad)",
-    "uniform_sphere": "ln p, Beta-CDF null",
-    "truenorth": "ln p, TrueNorth null",
     "reference_z": "reference z (empirical null)",
 }
-# What a calibrated score reads for random plans: median, and best of 40.
-IDEAL = {
-    "uniform_sphere": (np.log(0.5), np.log(1 / 41)),
-    "truenorth": (np.log(0.5), np.log(1 / 41)),
-    "reference_z": (0.0, -2.25),  # E[min of 40 standard normals]
-}
+
 
 
 def plot_shift_dimensions(checkpoints_df, path=None):
@@ -430,33 +421,6 @@ def plot_shift_dimensions(checkpoints_df, path=None):
     return _save(fig, path)
 
 
-def plot_null_calibration(calibration_df, path=None):
-    """Random plans scored at every re-plan: a calibrated score stays flat."""
-    apply_style()
-    fig, axes = plt.subplots(1, 4, figsize=(15, 3.6))
-    t = calibration_df.time_min / 60
-    for ax, score in zip(axes, SCORES_ORDER):
-        for stat, color, label in [("median", "#257de0", "median random plan"),
-                                   ("best", "#f47230", "best of 40 random plans")]:
-            col = f"{score}_{stat}"
-            ax.scatter(t, calibration_df[col], s=14, color=color, alpha=0.35, edgecolor="none")
-            mean = calibration_df.assign(h=(t * 2).round() / 2).groupby("h")[col].median()
-            ax.plot(mean.index, mean.values, color=color, label=label)
-        if score in IDEAL:
-            for v in IDEAL[score]:
-                ax.axhline(v, color=INK_2, linestyle="--", linewidth=1)
-            ax.text(0.99, 0.02, "dashed = ideal", transform=ax.transAxes, ha="right",
-                    fontsize=7, color=INK_2)
-        ax.set_title(SCORE_LABELS[score], loc="left", fontsize=10)
-        ax.set_xlabel("hours into the shift")
-    axes[0].legend(loc="upper left", fontsize=7)
-    fig.suptitle("Random plans at every re-plan — a score that means the same at every m stays flat",
-                 x=0.01, ha="left", fontsize=10, color=INK_2)
-    fig.tight_layout()
-    return _save(fig, path)
-
-
-SCORES_ORDER = ("angle", "uniform_sphere", "truenorth", "reference_z")
 
 
 def plot_policy_outcomes(outcomes_df, path=None,

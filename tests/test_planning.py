@@ -219,6 +219,6 @@ def test_shift_experiment_smoke(monkeypatch):
         seeds=(0,), max_generations=4, calib_generation=2, n_populations=2, workers=1)
     assert set(outs.policy) == set(se.POLICIES)
     assert (outs.unplaced_parts == 0).all()
-    assert {"truenorth_best", "reference_z_median", "m_informative"} <= set(cal.columns)
+    assert {"angle_best", "reference_z_median", "m_informative"} <= set(cal.columns)
     greedy = outs.set_index("policy").loc["greedy re-plan", "evaluations"]
     assert greedy == cps[cps.policy == "greedy re-plan"].shape[0]

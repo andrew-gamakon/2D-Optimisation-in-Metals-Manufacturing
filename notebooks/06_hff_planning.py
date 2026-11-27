@@ -95,21 +95,14 @@ RUN_FULL = False
 # objective. It needs **no weights**, gives a total ordering, costs **O(MN)**
 # (one dot product per plan), and works unchanged whether m is 5 or 500.
 #
-# **Making scores comparable across m.** Within one population, the angle
-# is all you need. Across *different* objective counts (orders arriving
-# mid-shift, for example), a raw angle drifts. HFF can convert an angle
-# into **ln P(Θ ≤ θ)**: how likely a *random* plan is to be at least this
-# close to the ideal. The probability needs a null that matches the
-# geometry:
-#
-# - The Beta-CDF I_{sin²θ}((m−1)/2, ½) fits uniformly spread directions.
-#   That is right for the HIGD set metric, but it drifts with m on TrueNorth
-#   angles.
-# - The TrueNorth null, Φ((1 − cos θ − 1/3) / √(4/(45m))), comes from
-#   1 − cos θ being the mean of m squared normalised objectives. It is
-#   available as `hff.calculate_angle_significance(..., null="truenorth")`.
-#
-# Section 4 tests both on a simulated day of changing orders.
+# **Scores for decisions across a shift.** Within one population, the
+# angle is all a fitness function needs: only the ranking matters. When a
+# re-planning loop also wants a "good enough" threshold, hff can express an
+# angle as **ln P(Θ ≤ θ)** under a chosen null
+# (`hff.calculate_angle_significance`, with `null="uniform_sphere"` or
+# `null="truenorth"`). This experiment also uses an empirical reference
+# score: each plan is compared against random plans for the same
+# sub-problem. Section 4 uses the raw angle and the reference score.
 #
 # The picture below shows the two-objective case: equal-angle contours are
 # arcs around the ideal, and the chosen plan is the one closest to it.
@@ -282,8 +275,8 @@ print("All plans valid: no overlaps, kerf and margins kept, material matched.")
 #   current time, carrying the previous search population forward.
 #
 # Every open order is its own lateness objective, so **the number of
-# objectives rises and falls through the day**. The question is whether a
-# quality score means the same thing at m = 10 as at m = 40.
+# objectives rises and falls through the day**. The question is how to
+# decide when each re-plan has searched enough.
 #
 # The results come from `scripts/run_shift_experiment.py` (4 simulated
 # shifts, about 4 minutes on 4 cores) and are loaded here.
@@ -291,38 +284,10 @@ print("All plans valid: no overlaps, kerf and margins kept, material matched.")
 # %%
 shift_cp = pd.read_csv(RESULTS / "shift_checkpoints.csv")
 shift_out = pd.read_csv(RESULTS / "shift_outcomes.csv")
-shift_cal = pd.read_csv(RESULTS / "shift_calibration.csv")
 viz.plot_shift_dimensions(shift_cp);
 
 # %% [markdown]
-# ### Which score survives a change in m?
-#
-# At every re-plan, batches of **random** plans were scored. None of them
-# is genuinely better than another, so a score that means the same at every
-# m should read the same all day. The dashed lines show where a calibrated
-# score should sit: median p = ½ and best of 40 ≈ 1/41 (z: 0 and −2.25).
-#
-# - **Raw angle:** drifts with m.
-# - **Beta-CDF null:** drifts badly. The best random plan looks about 20
-#   nats (a factor of roughly 10⁸) more "significant" at the 4-hour peak
-#   than at the start.
-# - **TrueNorth null:** much better, but it still overstates quality while
-#   the backlog builds. Lateness objectives are mostly zero and move
-#   together (plans make the same orders late), which breaks its
-#   independent-uniform assumption.
-# - **Reference z (empirical null):** flat all day. At each re-plan, 40
-#   random plans fix the scale, and a plan is scored by how many standard
-#   deviations closer to the ideal it is than they are.
-
-# %%
-viz.plot_null_calibration(shift_cal);
-
-# %%
-(shift_cal[["uniform_sphere_best", "truenorth_best", "reference_z_best"]]
- .agg(["mean", "std", "min", "max"]).round(2))
-
-# %% [markdown]
-# ### Does it matter for decisions?
+# ### When to stop each re-plan
 #
 # Each policy fixes a "good enough" target once, from the first re-plan of
 # the day, and stops every later re-plan when the top plan reaches it.
@@ -342,26 +307,18 @@ shift_out.groupby("policy")[["evaluations", "weighted_tardiness_h", "late_orders
 # %% [markdown]
 # **Reading it:**
 #
-# - **Raw angle:** the target becomes unreachable as m grows, so the search
-#   runs almost the full budget all day.
-# - **Beta-CDF and TrueNorth targets:** these are "reached" almost
-#   immediately once m grows, because the scores inflate with m. Re-plans
-#   stop after 3 generations, which saves about 90% of compute but costs
-#   about 14% more weighted tardiness.
-# - **Reference z:** search effort adapts. More generations go in while the
-#   backlog builds and fewer afterwards. It used **a third of the compute**
-#   for about the same weighted tardiness (310 h vs 308 h) and material
-#   cost, though with more late orders (23.8 vs 20.2).
-# - **HFF re-planning vs greedy re-planning:** every HFF policy beats the
-#   greedy rule. The full-budget run has 15% less weighted tardiness, 13
-#   fewer late orders and 4% lower material cost.
+# - **Raw angle target:** with the target fixed at the first re-plan, later
+#   re-plans rarely reached it, so the search ran close to the full budget.
+# - **Reference z target:** search effort varied through the day. It used
+#   **about a third of the compute** for similar weighted tardiness
+#   (310 h vs 308 h) and material cost, with more late orders (23.8 vs
+#   20.2).
+# - **HFF re-planning vs greedy re-planning:** the full-budget run had 15%
+#   less weighted tardiness, 13 fewer late orders and 4% lower material
+#   cost than re-planning with the greedy rule.
 #
-# These are 4 simulated shifts, so treat this as a direction, not proof. The
-# general lesson holds, though: **when the number of objectives changes,
-# judge plans against a null fitted to the current problem.** The
-# closed-form TrueNorth null is a fast approximation and far better than the
-# Beta-CDF, but on skewed, correlated objectives like lateness the
-# empirical reference is what keeps a target meaningful all day.
+# These are 4 simulated shifts on synthetic orders; treat them as an
+# experiment, not a conclusion.
 
 # %% [markdown]
 # ## 5. Takeaways
@@ -377,10 +334,8 @@ shift_out.groupby("policy")[["evaluations", "weighted_tardiness_h", "late_orders
 #    worst-case regret in both settings. That matters for automated
 #    planning, where no human reviews each plan.
 # 4. **HFF adapts mid-shift without reconfiguration.** Orders come and go,
-#    objectives are added and dropped, and the search carries on warm. To
-#    compare quality across those changes, score against a null fitted to
-#    the current problem (the empirical reference), not a raw angle or the
-#    Beta-CDF.
+#    objectives are added and dropped, and the search carries on warm from
+#    the previous population.
 # 5. **Keep business rules outside the angle.** Hard rules (all parts
 #    placed, sheet count, optionally traceability) go in `tiers`, and HFF
 #    ranks what remains.
