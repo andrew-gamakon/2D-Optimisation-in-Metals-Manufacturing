@@ -322,9 +322,11 @@ def plot_layouts(problem, plans, max_sheets=6, first_sheet=0, path=None):
                 ax.add_patch(Rectangle((s.width - rw, s.height - rh), rw, rh, facecolor="none",
                                        edgecolor=NEUTRAL, hatch="....", linewidth=0))
             area = 0
+            n_late = 0
             for x, y, w, h, i in sheet["placements"]:
                 part = problem.parts[i]
                 late = plan["completion"].get(i, 0) > part.due_min
+                n_late += late
                 ax.add_patch(Rectangle((x, y), w, h, facecolor=CRITICAL if late else GOOD,
                                        alpha=0.75, edgecolor=SURFACE, linewidth=0.8,
                                        hatch="///" if part.requires_cert else None))
@@ -332,7 +334,9 @@ def plot_layouts(problem, plans, max_sheets=6, first_sheet=0, path=None):
             ax.set_xlim(-20, s.width + 20)
             ax.set_ylim(-20, s.height + 20)
             ax.set_aspect("equal")
-            ax.set_title(f"{s.stock_id} · {s.grade} {s.thickness:g}mm · {s.heat_id.split('-')[-1]}\n"
+            ax.set_title(f"#{plan['sheets'].index(sheet) + 1} · cut {sheet['start_min'] / 60:.1f}–"
+                         f"{sheet['end_min'] / 60:.1f} h · {n_late}/{len(sheet['placements'])} late\n"
+                         f"{s.grade} {s.thickness:g}mm · heat {s.heat_id.split('-')[-1]} · "
                          f"{'offcut · ' if s.is_offcut else ''}{area / (s.width * s.height):.0%} used",
                          fontsize=7, fontweight="normal", color=INK_2)
         more = len(plan["sheets"]) - first_sheet - len(sheets)
@@ -340,14 +344,16 @@ def plot_layouts(problem, plans, max_sheets=6, first_sheet=0, path=None):
             row[-1].text(1.02, 0.5, f"+{more}\nmore", fontsize=8,
                          color=INK_2, transform=row[-1].transAxes, va="center")
     handles = [
-        Patch(facecolor=GOOD, alpha=0.75, label="part on time"),
-        Patch(facecolor=CRITICAL, alpha=0.75, label="part late"),
+        Patch(facecolor=GOOD, alpha=0.75, label="part finishes by its order's due time"),
+        Patch(facecolor=CRITICAL, alpha=0.75, label="part finishes after its due time"),
         Patch(facecolor="white", edgecolor=INK_2, hatch="///", label="certified order"),
         Patch(facecolor="white", edgecolor=INK_2, linestyle="--", label="inventory offcut stock"),
         Patch(facecolor="white", edgecolor=NEUTRAL, hatch="....", label="reusable remnant"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.02))
-    fig.suptitle(f"Cutting layouts (sheets {first_sheet + 1}–{first_sheet + max_sheets} in cutting order)", x=0.01, ha="left",
+    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.05))
+    shown = len(next(iter(plans.values()))["sheets"][first_sheet:first_sheet + max_sheets])
+    fig.suptitle(f"Cutting layouts: sheets {first_sheet + 1}–{first_sheet + shown} in cutting order "
+                 f"(one plan per row, made at time 0 with all orders known)", x=0.01, ha="left",
                  fontweight="bold", fontsize=11)
     fig.tight_layout(rect=(0.02, 0.05, 0.97, 0.97))
     return _save(fig, path)

@@ -247,13 +247,44 @@ viz.plot_schedule(problem, plans);
 # %% [markdown]
 # ### The cutting layouts
 #
-# Kerf and edge margins are respected, and every layout here passed the
-# independent validator. The first row shows the start of the cutting order;
-# the second, later in the shift, is where lateness appears.
+# **What you are looking at:** the actual sheets from two plans for this
+# same 30-order book: the greedy rule (top row) and HFF-TrueNorth (bottom
+# row). Each is a single plan made at the start of the shift (time 0) with
+# every order known. This is *not* the changing-orders simulation in
+# section 4.
+#
+# **How to read each sheet:**
+#
+# - **Title:** the sheet's position in the cutting sequence, when the
+#   machine cuts it (hours from shift start), and how many of its parts
+#   are late.
+# - **Green part:** it finishes by its order's due time.
+# - **Red part:** it finishes after its due time. A part is finished when
+#   its whole sheet has been cut.
+# - **Hatched part:** a certified order (heat traceability).
+# - **Dashed outline:** an inventory offcut rather than a full sheet.
+# - **Dotted strip:** a reusable remnant kept for stock.
+#
+# Kerf and edge margins are respected, and every layout passed the
+# independent validator.
+#
+# The first chart shows the first six sheets in cutting order. No part is
+# late on them in either plan: the first late sheet is #8 under HFF and #10
+# under the greedy rule.
 
 # %%
 compare = {m: plans[m] for m in ["greedy rule", "HFF-TrueNorth"]}
 viz.plot_layouts(problem, compare, max_sheets=6, first_sheet=0);
+
+# %% [markdown]
+# The second chart jumps to **sheets 13–18, cut roughly 2.5 to 5 hours into
+# the shift**. This explains the red. The order book holds about 5.8 hours
+# of cutting, but its due times fall between 1.0 and 6.2 hours (the
+# synthetic generator deliberately sets them tighter than the workload).
+# By mid-shift, many orders are already past due **whatever plan is
+# chosen**: the machine cannot cut everything in time. Over the whole plan,
+# 70 of 158 parts finish late under the greedy rule and 61 under HFF. The
+# schedule chart above shows the same thing over time.
 
 # %%
 viz.plot_layouts(problem, compare, max_sheets=6, first_sheet=12);
