@@ -169,6 +169,7 @@ def simulate_shift(
                 break
             committed.append({
                 "stock": problem.stock[sheet["stock"]],
+                "replan_min": t,
                 "material": sheet["material"],
                 "start_min": sheet["start_min"],
                 "end_min": sheet["end_min"],
@@ -225,4 +226,57 @@ def realised_outcome(full, committed, done_parts):
         "weighted_tardiness_h": tardiness,
         "late_orders": len(late_orders),
         "finish_h": (committed[-1]["end_min"] / 60.0) if committed else 0.0,
+    }
+
+
+def day_record(full, release, result, checkpoints):
+    """Plain, JSON-ready record of everything cut during one shift.
+
+    One entry per sheet in cutting order: when it was cut, which re-plan laid
+    it out, the stock it came from, every placed part (with whether it
+    finished after its order's due time), the reusable remnant, and the
+    waste: stock area not covered by parts or remnant (kerf, margins and
+    unusable offcut).
+    """
+    arrivals = {}
+    for o, r in release.items():
+        arrivals[r] = arrivals.get(r, 0) + 1
+    sheets = []
+    for k, c in enumerate(result["committed"]):
+        s = c["stock"]
+        parts = []
+        for (x, y, w, h, _), p in zip(c["placements"], c["parts"]):
+            parts.append({"x": x, "y": y, "w": w, "h": h, "part_id": p.part_id,
+                          "order_id": p.order_id, "due_min": p.due_min,
+                          "late": c["end_min"] > p.due_min, "certified": p.requires_cert})
+        area = s.width * s.height
+        part_area = sum(p["w"] * p["h"] for p in parts)
+        rem = c["remnant"]
+        rem_area = rem[0] * rem[1] if rem else 0
+        sheets.append({
+            "sequence": k + 1, "start_min": c["start_min"], "end_min": c["end_min"],
+            "replan_min": c["replan_min"],
+            "stock": {"id": s.stock_id, "width": s.width, "height": s.height, "grade": s.grade,
+                      "thickness": s.thickness, "heat": s.heat_id, "offcut": s.is_offcut},
+            "parts": parts, "remnant": list(rem) if rem else None,
+            "waste_pct": 100.0 * (area - part_area - rem_area) / area,
+            "late_parts": sum(p["late"] for p in parts),
+        })
+    finish = {}
+    for c in result["committed"]:
+        for p in c["parts"]:
+            finish[p.order_id] = max(finish.get(p.order_id, 0.0), c["end_min"])
+    orders = {}
+    for p in full.parts:
+        o = orders.setdefault(p.order_id, {"order_id": p.order_id, "release_min": release[p.order_id],
+                                           "due_min": p.due_min, "parts": 0,
+                                           "finish_min": finish.get(p.order_id)})
+        o["parts"] += 1
+    return {
+        "problem_id": full.problem_id,
+        "orders": sorted(orders.values(), key=lambda o: (o["release_min"], o["due_min"])),
+        "checkpoints_min": list(checkpoints),
+        "orders_arriving": {str(k): v for k, v in sorted(arrivals.items())},
+        "sheets": sheets,
+        "outcome": result["outcome"],
     }

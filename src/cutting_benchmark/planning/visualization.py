@@ -287,75 +287,63 @@ def plot_hff_geometry(path=None):
 # ---------------------------------------------------------------- plans
 
 
-def plot_layouts(problem, plans, max_sheets=6, first_sheet=0, path=None):
-    """Sheet layouts, one row per method.
+def plan_sheets(problem, plan):
+    """A plan's sheets in the same plain form as day_record, for drawing."""
+    out = []
+    for k, sheet in enumerate(plan["sheets"]):
+        st = problem.stock[sheet["stock"]]
+        parts = []
+        for x, y, w, h, i in sheet["placements"]:
+            p = problem.parts[i]
+            parts.append({"x": x, "y": y, "w": w, "h": h, "part_id": p.part_id,
+                          "late": plan["completion"][i] > p.due_min, "certified": p.requires_cert})
+        rem = sheet["remnant"]
+        area = st.width * st.height
+        out.append({
+            "sequence": k + 1, "start_min": sheet["start_min"], "end_min": sheet["end_min"],
+            "stock": {"id": st.stock_id, "width": st.width, "height": st.height, "grade": st.grade,
+                      "thickness": st.thickness, "heat": st.heat_id, "offcut": st.is_offcut},
+            "parts": parts, "remnant": list(rem) if rem else None,
+            "waste_pct": 100.0 * (area - sum(p["w"] * p["h"] for p in parts)
+                                  - (rem[0] * rem[1] if rem else 0)) / area,
+            "late_parts": sum(p["late"] for p in parts),
+        })
+    return out
 
-    Parts: green = on time, red = late (labelled in the legend);
-    hatched = certified order. Dashed stock outline = inventory offcut.
-    Striped grey = reusable remnant kept for stock.
+
+def plot_layouts(problem, plans, max_sheets=6, first_sheet=0, path=None):
+    """Sheet layouts in cutting order, one row per method.
+
+    Red is waste, light blue is a part, a thick dark outline marks a part
+    finishing after its order's due time.
     """
     apply_style()
-    stock = problem.stock
     names = list(plans)
-    ncols = max_sheets
-    fig, axes = plt.subplots(len(names), ncols, figsize=(2.3 * ncols, 1.75 * len(names) + 0.8),
+    fig, axes = plt.subplots(len(names), max_sheets, figsize=(2.3 * max_sheets, 1.9 * len(names) + 0.9),
                              squeeze=False)
     for row, name in zip(axes, names):
-        plan = plans[name]
-        sheets = plan["sheets"][first_sheet:first_sheet + max_sheets]
         for ax in row:
             ax.set_axis_off()
         row[0].text(-0.08, 0.5, name, transform=row[0].transAxes, rotation=90, ha="right",
                     va="center", fontsize=9, fontweight="bold", color=METHOD_COLORS.get(name, INK))
-        for ax, sheet in zip(row, sheets):
-            s = stock[sheet["stock"]]
-            ax.set_axis_on()
-            ax.set_xticks([])
-            ax.set_yticks([])
-            ax.grid(False)
-            for sp in ax.spines.values():
-                sp.set_visible(False)
-            ax.add_patch(Rectangle((0, 0), s.width, s.height, facecolor="#f5f5f5", edgecolor=INK_2,
-                                   linewidth=1.2, linestyle="--" if s.is_offcut else "-"))
-            if sheet["remnant"]:
-                rw, rh = sheet["remnant"]
-                ax.add_patch(Rectangle((s.width - rw, s.height - rh), rw, rh, facecolor="none",
-                                       edgecolor=NEUTRAL, hatch="....", linewidth=0))
-            area = 0
-            n_late = 0
-            for x, y, w, h, i in sheet["placements"]:
-                part = problem.parts[i]
-                late = plan["completion"].get(i, 0) > part.due_min
-                n_late += late
-                ax.add_patch(Rectangle((x, y), w, h, facecolor=CRITICAL if late else GOOD,
-                                       alpha=0.75, edgecolor=SURFACE, linewidth=0.8,
-                                       hatch="///" if part.requires_cert else None))
-                area += w * h
-            ax.set_xlim(-20, s.width + 20)
-            ax.set_ylim(-20, s.height + 20)
-            ax.set_aspect("equal")
-            ax.set_title(f"#{plan['sheets'].index(sheet) + 1} · cut {sheet['start_min'] / 60:.1f}–"
-                         f"{sheet['end_min'] / 60:.1f} h · {n_late}/{len(sheet['placements'])} late\n"
-                         f"{s.grade} {s.thickness:g}mm · heat {s.heat_id.split('-')[-1]} · "
-                         f"{'offcut · ' if s.is_offcut else ''}{area / (s.width * s.height):.0%} used",
-                         fontsize=7, fontweight="normal", color=INK_2)
-        more = len(plan["sheets"]) - first_sheet - len(sheets)
+        all_sheets = plan_sheets(problem, plans[name])
+        shown = all_sheets[first_sheet:first_sheet + max_sheets]
+        for ax, sh in zip(row, shown):
+            _draw_sheet(ax, sh)
+            st = sh["stock"]
+            ax.set_title(f"#{sh['sequence']} · cut {sh['start_min'] / 60:.1f}–{sh['end_min'] / 60:.1f} h\n"
+                         f"{st['grade']} {st['thickness']:g}mm · waste {sh['waste_pct']:.0f}% · "
+                         f"{sh['late_parts']}/{len(sh['parts'])} late", fontsize=6.3, color=INK_2, pad=2)
+        more = len(all_sheets) - first_sheet - len(shown)
         if more > 0:
-            row[-1].text(1.02, 0.5, f"+{more}\nmore", fontsize=8,
-                         color=INK_2, transform=row[-1].transAxes, va="center")
-    handles = [
-        Patch(facecolor=GOOD, alpha=0.75, label="part finishes by its order's due time"),
-        Patch(facecolor=CRITICAL, alpha=0.75, label="part finishes after its due time"),
-        Patch(facecolor="white", edgecolor=INK_2, hatch="///", label="certified order"),
-        Patch(facecolor="white", edgecolor=INK_2, linestyle="--", label="inventory offcut stock"),
-        Patch(facecolor="white", edgecolor=NEUTRAL, hatch="....", label="reusable remnant"),
-    ]
-    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.05))
-    shown = len(next(iter(plans.values()))["sheets"][first_sheet:first_sheet + max_sheets])
-    fig.suptitle(f"Cutting layouts: sheets {first_sheet + 1}–{first_sheet + shown} in cutting order "
+            row[-1].text(1.02, 0.5, f"+{more}\nmore", fontsize=8, color=INK_2,
+                         transform=row[-1].transAxes, va="center")
+    _sheet_legend(fig, y=-0.06)
+    n_shown = len(plan_sheets(problem, next(iter(plans.values())))[first_sheet:first_sheet + max_sheets])
+    fig.suptitle(f"Cutting layouts: sheets {first_sheet + 1}–{first_sheet + n_shown} in cutting order "
                  f"(one plan per row, made at time 0 with all orders known)", x=0.01, ha="left",
                  fontweight="bold", fontsize=11)
-    fig.tight_layout(rect=(0.02, 0.05, 0.97, 0.97))
+    fig.tight_layout(rect=(0.02, 0.06, 0.97, 0.97))
     return _save(fig, path)
 
 
@@ -372,7 +360,7 @@ def plot_schedule(problem, plans, path=None):
                        for p in sheet["placements"])
             ax.barh(r, (sheet["end_min"] - sheet["start_min"]) / 60, left=sheet["start_min"] / 60,
                     height=0.6, color=MATERIAL_COLORS[materials.index(sheet["material"]) % 3],
-                    edgecolor=CRITICAL if late else SURFACE, linewidth=1.6 if late else 1)
+                    edgecolor="#f18a59" if late else SURFACE, linewidth=2.2 if late else 1)
     dues = sorted({p.due_min / 60 for p in problem.parts})
     ax.scatter(dues, [-0.75] * len(dues), marker="|", s=80, color=INK_2)
     ax.text(0, -0.75, "order due times ", ha="right", va="center", fontsize=7, color=INK_2)
@@ -381,7 +369,7 @@ def plot_schedule(problem, plans, path=None):
     ax.set_xlabel("hours from shift start")
     ax.grid(axis="y", visible=False)
     handles = [Patch(color=MATERIAL_COLORS[i % 3], label=f"{g} {t:g}mm") for i, (g, t) in enumerate(materials)]
-    handles.append(Patch(facecolor="white", edgecolor=CRITICAL, linewidth=1.6, label="sheet has a late part"))
+    handles.append(Patch(facecolor="white", edgecolor="#f18a59", linewidth=2.2, label="sheet has a part finishing late"))
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     ax.set_title("Cutting-machine schedule (gaps = material changeovers)", loc="left")
     fig.tight_layout()
@@ -469,4 +457,151 @@ def plot_policy_generations(checkpoints_df, path=None):
     ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))
     ax.set_title("Search effort per re-plan under a target fixed at the start of the day", loc="left")
     fig.tight_layout()
+    return _save(fig, path)
+
+
+# ---------------------------------------------------------------- the day, sheet by sheet
+
+WASTE = "#dc3c3d"          # red: material cut away and not kept
+PART = "#9dc8f7"           # light blue: a placed part
+LATE_EDGE = INK            # thick dark outline: part finishes after its due time
+
+
+def _replan_colors(record):
+    """One colour per re-plan, light (early) to dark (late) on the blue ramp."""
+    replans = sorted({s["replan_min"] for s in record["sheets"]})
+    ramp = BLUE_RAMP[1:]
+    return {r: ramp[min(len(ramp) - 1, round(k * (len(ramp) - 1) / max(1, len(replans) - 1)))]
+            for k, r in enumerate(replans)}
+
+
+def _draw_sheet(ax, sheet, band_color=None):
+    st = sheet["stock"]
+    W, H = st["width"], st["height"]
+    ax.add_patch(Rectangle((0, 0), W, H, facecolor=WASTE, alpha=0.55, edgecolor=INK_2,
+                           linewidth=1.0, linestyle="--" if st["offcut"] else "-"))
+    if sheet["remnant"]:
+        rw, rh = sheet["remnant"]
+        ax.add_patch(Rectangle((W - rw, H - rh), rw, rh, facecolor=SURFACE, edgecolor=NEUTRAL,
+                               hatch="....", linewidth=0.6))
+    for p in sheet["parts"]:
+        ax.add_patch(Rectangle((p["x"], p["y"]), p["w"], p["h"], facecolor=PART,
+                               edgecolor=LATE_EDGE if p["late"] else SURFACE,
+                               linewidth=1.8 if p["late"] else 0.6,
+                               hatch="///" if p["certified"] else None, zorder=3))
+    if band_color:
+        ax.add_patch(Rectangle((0, H + 25), W, 70, facecolor=band_color, edgecolor="none",
+                               clip_on=False))
+    ax.set_xlim(-20, W + 20)
+    ax.set_ylim(-20, H + 110)
+    ax.set_aspect("equal")
+    ax.set_axis_off()
+
+
+def _sheet_legend(fig, y=-0.02, extra=()):
+    handles = [
+        Patch(facecolor=PART, edgecolor=SURFACE, label="part"),
+        Patch(facecolor=PART, edgecolor=LATE_EDGE, linewidth=1.8,
+              label="part finishing after its order's due time"),
+        Patch(facecolor=WASTE, alpha=0.55, label="waste (cut away, not kept)"),
+        Patch(facecolor=SURFACE, edgecolor=NEUTRAL, hatch="....", label="reusable remnant (kept)"),
+        Patch(facecolor=PART, edgecolor=INK_2, hatch="///", label="certified order"),
+        Patch(facecolor="none", edgecolor=INK_2, linestyle="--", label="inventory offcut used as stock"),
+        *extra,
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, y))
+
+
+LATE = "#f18a59"            # orange: lateness (kept distinct from red waste)
+
+
+def plot_day_timeline(record, path=None):
+    """The whole shift on one time axis: the machine's sheets, every order's
+    arrival, due time and finish (lateness shown as an orange segment), and
+    waste per sheet."""
+    apply_style()
+    sheets, orders = record["sheets"], record["orders"]
+    colors = _replan_colors(record)
+    n = len(orders)
+    fig, (ax, axw) = plt.subplots(2, 1, figsize=(13, 0.19 * n + 4.2), sharex=True,
+                                  gridspec_kw={"height_ratios": [0.19 * n + 1.6, 1.3]})
+    machine_y = -2.0
+    for prev, nxt in zip(sheets, sheets[1:]):
+        gap_a, gap_b = prev["end_min"] / 60, nxt["start_min"] / 60
+        if gap_b - gap_a > 1e-6:
+            same = (prev["stock"]["grade"], prev["stock"]["thickness"]) == \
+                   (nxt["stock"]["grade"], nxt["stock"]["thickness"])
+            ax.barh(machine_y, gap_b - gap_a, left=gap_a, height=0.7, color=SURFACE,
+                    edgecolor=NEUTRAL, hatch="////" if not same else "....", linewidth=0.6)
+    for s in sheets:
+        a, b = s["start_min"] / 60, s["end_min"] / 60
+        ax.barh(machine_y, b - a, left=a, height=1.4, color=colors[s["replan_min"]],
+                edgecolor=SURFACE, linewidth=1)
+        if s["sequence"] % 5 == 1 or s is sheets[-1]:
+            ax.text((a + b) / 2, machine_y - 0.95, f"#{s['sequence']}", ha="center", va="bottom",
+                    fontsize=7, color=INK_2)
+        axw.bar((a + b) / 2, s["waste_pct"], width=(b - a) * 0.9, color=WASTE, alpha=0.75)
+    for i, o in enumerate(orders):
+        r, d, f = o["release_min"] / 60, o["due_min"] / 60, o["finish_min"] / 60
+        ax.plot([r, d], [i, i], color=NEUTRAL, linewidth=1.2, solid_capstyle="butt")
+        ax.plot([r], [i], marker="|", color=NEUTRAL, markersize=6)
+        ax.plot([d], [i], marker="|", color=INK_2, markersize=8)
+        if f > d:
+            ax.plot([d, f], [i, i], color=LATE, linewidth=4, solid_capstyle="butt")
+        ax.plot([f], [i], marker="o", markersize=4.5, color=LATE if f > d else INK,
+                markeredgecolor=SURFACE, markeredgewidth=0.8, zorder=4)
+    for cp in record["checkpoints_min"]:
+        for a_ in (ax, axw):
+            a_.axvline(cp / 60, color=GRID, linewidth=1.2, zorder=0)
+        k = record["orders_arriving"].get(str(float(cp)), 0) or record["orders_arriving"].get(str(cp), 0)
+        ax.text(cp / 60 + 0.04, -3.55, f"+{k} orders" if k else "", fontsize=7, color=INK_2,
+                va="bottom")
+    ax.set_yticks([machine_y] + list(range(n)),
+                  ["cutting machine"] + [f"{o['order_id']} ({o['parts']} parts)" for o in orders],
+                  fontsize=6.5)
+    ax.set_ylim(n, -3.8)
+    ax.grid(axis="y", visible=False)
+    late_n = sum(o["finish_min"] > o["due_min"] for o in orders)
+    ax.set_title(f"The shift on one timeline: {n} orders, {late_n} finished after their due time",
+                 loc="left")
+    axw.set_ylabel("waste % of sheet")
+    axw.set_title("Waste per sheet (red)", loc="left")
+    axw.set_xlabel("hours from shift start")
+    handles = [Patch(color=c, label=f"sheet laid out at re-plan {r / 60:g} h") for r, c in colors.items()]
+    handles += [
+        Patch(facecolor=SURFACE, edgecolor=NEUTRAL, hatch="////", label="machine idle: material change (20 min changeover, plus any wait)"),
+        Patch(facecolor=SURFACE, edgecolor=NEUTRAL, hatch="....", label="machine idle: waiting for the next re-plan"),
+        Line2D([], [], color=GRID, linewidth=1.5, label="hourly re-plan (+ orders arriving)"),
+        Line2D([], [], color=NEUTRAL, linewidth=1.2, label="order waiting: arrival → due time"),
+        Line2D([], [], color=INK_2, marker="|", linestyle="none", markersize=8, label="due time"),
+        Line2D([], [], color=INK, marker="o", linestyle="none", markersize=5, label="finished on time"),
+        Line2D([], [], color=LATE, linewidth=4, label="late: due time → finish"),
+    ]
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=7)
+    fig.tight_layout()
+    return _save(fig, path)
+
+
+def plot_day_sheets(record, ncols=8, path=None):
+    """Every sheet cut during the shift, in cutting order."""
+    apply_style()
+    sheets = record["sheets"]
+    colors = _replan_colors(record)
+    nrows = int(np.ceil(len(sheets) / ncols))
+    fig, axes = plt.subplots(nrows, ncols, figsize=(2.0 * ncols, 1.55 * nrows + 0.9), squeeze=False)
+    for ax in axes.flat:
+        ax.set_axis_off()
+    for ax, s in zip(axes.flat, sheets):
+        _draw_sheet(ax, s, colors[s["replan_min"]])
+        st = s["stock"]
+        ax.set_title(f"#{s['sequence']} · {s['start_min'] / 60:.1f}–{s['end_min'] / 60:.1f} h · "
+                     f"plan {s['replan_min'] / 60:g} h\n"
+                     f"{st['grade']} {st['thickness']:g}mm · waste {s['waste_pct']:.0f}% · "
+                     f"{s['late_parts']}/{len(s['parts'])} late",
+                     fontsize=6.5, color=INK_2, pad=2)
+    extra = [Patch(color=c, label=f"band: laid out at re-plan {r / 60:g} h") for r, c in colors.items()]
+    _sheet_legend(fig, y=-0.04, extra=extra[:1] + extra[-1:])
+    fig.suptitle("Every sheet cut during the shift, in cutting order", x=0.01, ha="left",
+                 fontweight="bold", fontsize=11)
+    fig.tight_layout(rect=(0, 0.05, 1, 0.98))
     return _save(fig, path)

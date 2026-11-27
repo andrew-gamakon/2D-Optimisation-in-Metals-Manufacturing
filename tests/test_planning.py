@@ -222,3 +222,28 @@ def test_shift_experiment_smoke(monkeypatch):
     assert {"angle_best", "reference_z_median", "m_informative"} <= set(cal.columns)
     greedy = outs.set_index("policy").loc["greedy re-plan", "evaluations"]
     assert greedy == cps[cps.policy == "greedy re-plan"].shape[0]
+
+
+def test_day_record_and_day_figures(tmp_path):
+    pytest.importorskip("hff")
+    import json
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from cutting_benchmark.planning import visualization as viz
+    from cutting_benchmark.planning.rolling import day_record, make_shift_scenario, simulate_shift
+
+    full, release = make_shift_scenario(0, n_orders=8, initial_orders=3, checkpoints=(0, 60))
+    cps = (0, 60, 120)
+    result = simulate_shift(full, release, checkpoints=cps, max_generations=3, population_size=8)
+    record = json.loads(json.dumps(day_record(full, release, result, cps)))  # JSON round trip
+    assert len(record["orders"]) == 8 and all(o["finish_min"] is not None for o in record["orders"])
+    for s in record["sheets"]:
+        assert 0 <= s["waste_pct"] < 100
+        assert s["late_parts"] == sum(p["late"] for p in s["parts"])
+        assert s["replan_min"] <= s["start_min"] + 1e-9
+    assert [s["sequence"] for s in record["sheets"]] == list(range(1, len(record["sheets"]) + 1))
+    viz.plot_day_timeline(record, tmp_path / "t.png")
+    viz.plot_day_sheets(record, path=tmp_path / "s.png")
+    assert (tmp_path / "t.png").exists() and (tmp_path / "s.png").exists()

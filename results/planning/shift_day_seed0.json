@@ -1,0 +1,3769 @@
+{
+ "problem_id": "plan_v1_o46_m3_sheet2500x1250_seed0",
+ "orders": [
+  {
+   "order_id": "O000",
+   "release_min": 0.0,
+   "due_min": 134.7,
+   "parts": 8,
+   "finish_min": 185.934
+  },
+  {
+   "order_id": "O002",
+   "release_min": 0.0,
+   "due_min": 252.1,
+   "parts": 4,
+   "finish_min": 17.886
+  },
+  {
+   "order_id": "O005",
+   "release_min": 0.0,
+   "due_min": 399.3,
+   "parts": 6,
+   "finish_min": 58.469333333333324
+  },
+  {
+   "order_id": "O003",
+   "release_min": 0.0,
+   "due_min": 406.3,
+   "parts": 5,
+   "finish_min": 466.54266666666666
+  },
+  {
+   "order_id": "O004",
+   "release_min": 0.0,
+   "due_min": 420.3,
+   "parts": 3,
+   "finish_min": 67.08399999999999
+  },
+  {
+   "order_id": "O001",
+   "release_min": 0.0,
+   "due_min": 436.7,
+   "parts": 6,
+   "finish_min": 58.469333333333324
+  },
+  {
+   "order_id": "O024",
+   "release_min": 60.0,
+   "due_min": 150.0,
+   "parts": 5,
+   "finish_min": 143.3673333333333
+  },
+  {
+   "order_id": "O006",
+   "release_min": 60.0,
+   "due_min": 185.1,
+   "parts": 7,
+   "finish_min": 99.13666666666664
+  },
+  {
+   "order_id": "O008",
+   "release_min": 60.0,
+   "due_min": 194.2,
+   "parts": 6,
+   "finish_min": 229.14766666666668
+  },
+  {
+   "order_id": "O023",
+   "release_min": 60.0,
+   "due_min": 326.1,
+   "parts": 5,
+   "finish_min": 167.25133333333332
+  },
+  {
+   "order_id": "O018",
+   "release_min": 60.0,
+   "due_min": 362.7,
+   "parts": 3,
+   "finish_min": 272.7296666666667
+  },
+  {
+   "order_id": "O025",
+   "release_min": 60.0,
+   "due_min": 450.3,
+   "parts": 4,
+   "finish_min": 99.13666666666664
+  },
+  {
+   "order_id": "O015",
+   "release_min": 60.0,
+   "due_min": 472.1,
+   "parts": 4,
+   "finish_min": 493.34
+  },
+  {
+   "order_id": "O039",
+   "release_min": 60.0,
+   "due_min": 483.9,
+   "parts": 7,
+   "finish_min": 99.13666666666664
+  },
+  {
+   "order_id": "O037",
+   "release_min": 60.0,
+   "due_min": 516.5,
+   "parts": 6,
+   "finish_min": 88.04733333333331
+  },
+  {
+   "order_id": "O022",
+   "release_min": 60.0,
+   "due_min": 553.1,
+   "parts": 3,
+   "finish_min": 533.66
+  },
+  {
+   "order_id": "O011",
+   "release_min": 120.0,
+   "due_min": 210.0,
+   "parts": 3,
+   "finish_min": 349.35
+  },
+  {
+   "order_id": "O019",
+   "release_min": 120.0,
+   "due_min": 210.0,
+   "parts": 5,
+   "finish_min": 252.29666666666668
+  },
+  {
+   "order_id": "O020",
+   "release_min": 120.0,
+   "due_min": 210.0,
+   "parts": 7,
+   "finish_min": 360.59933333333333
+  },
+  {
+   "order_id": "O030",
+   "release_min": 120.0,
+   "due_min": 210.0,
+   "parts": 3,
+   "finish_min": 240.5716666666667
+  },
+  {
+   "order_id": "O043",
+   "release_min": 120.0,
+   "due_min": 210.0,
+   "parts": 2,
+   "finish_min": 218.49166666666667
+  },
+  {
+   "order_id": "O041",
+   "release_min": 120.0,
+   "due_min": 252.0,
+   "parts": 7,
+   "finish_min": 272.7296666666667
+  },
+  {
+   "order_id": "O042",
+   "release_min": 120.0,
+   "due_min": 299.3,
+   "parts": 8,
+   "finish_min": 272.7296666666667
+  },
+  {
+   "order_id": "O009",
+   "release_min": 120.0,
+   "due_min": 329.8,
+   "parts": 7,
+   "finish_min": 372.39666666666665
+  },
+  {
+   "order_id": "O026",
+   "release_min": 120.0,
+   "due_min": 458.3,
+   "parts": 5,
+   "finish_min": 261.65833333333336
+  },
+  {
+   "order_id": "O007",
+   "release_min": 120.0,
+   "due_min": 482.9,
+   "parts": 6,
+   "finish_min": 533.66
+  },
+  {
+   "order_id": "O017",
+   "release_min": 180.0,
+   "due_min": 270.0,
+   "parts": 4,
+   "finish_min": 466.54266666666666
+  },
+  {
+   "order_id": "O021",
+   "release_min": 180.0,
+   "due_min": 270.0,
+   "parts": 6,
+   "finish_min": 383.45266666666663
+  },
+  {
+   "order_id": "O034",
+   "release_min": 180.0,
+   "due_min": 270.0,
+   "parts": 7,
+   "finish_min": 512.948
+  },
+  {
+   "order_id": "O038",
+   "release_min": 180.0,
+   "due_min": 270.0,
+   "parts": 3,
+   "finish_min": 372.39666666666665
+  },
+  {
+   "order_id": "O044",
+   "release_min": 180.0,
+   "due_min": 270.0,
+   "parts": 3,
+   "finish_min": 466.54266666666666
+  },
+  {
+   "order_id": "O040",
+   "release_min": 180.0,
+   "due_min": 333.9,
+   "parts": 7,
+   "finish_min": 294.2316666666667
+  },
+  {
+   "order_id": "O036",
+   "release_min": 180.0,
+   "due_min": 383.9,
+   "parts": 4,
+   "finish_min": 533.66
+  },
+  {
+   "order_id": "O029",
+   "release_min": 180.0,
+   "due_min": 416.5,
+   "parts": 7,
+   "finish_min": 394.37499999999994
+  },
+  {
+   "order_id": "O027",
+   "release_min": 180.0,
+   "due_min": 455.1,
+   "parts": 2,
+   "finish_min": 349.35
+  },
+  {
+   "order_id": "O032",
+   "release_min": 180.0,
+   "due_min": 475.2,
+   "parts": 4,
+   "finish_min": 493.34
+  },
+  {
+   "order_id": "O013",
+   "release_min": 240.0,
+   "due_min": 330.0,
+   "parts": 4,
+   "finish_min": 294.2316666666667
+  },
+  {
+   "order_id": "O014",
+   "release_min": 240.0,
+   "due_min": 330.0,
+   "parts": 6,
+   "finish_min": 533.66
+  },
+  {
+   "order_id": "O016",
+   "release_min": 240.0,
+   "due_min": 346.9,
+   "parts": 7,
+   "finish_min": 559.6106666666666
+  },
+  {
+   "order_id": "O028",
+   "release_min": 240.0,
+   "due_min": 354.9,
+   "parts": 8,
+   "finish_min": 569.6306666666666
+  },
+  {
+   "order_id": "O035",
+   "release_min": 240.0,
+   "due_min": 365.4,
+   "parts": 8,
+   "finish_min": 383.45266666666663
+  },
+  {
+   "order_id": "O012",
+   "release_min": 240.0,
+   "due_min": 383.7,
+   "parts": 7,
+   "finish_min": 304.67266666666666
+  },
+  {
+   "order_id": "O045",
+   "release_min": 240.0,
+   "due_min": 395.5,
+   "parts": 8,
+   "finish_min": 394.37499999999994
+  },
+  {
+   "order_id": "O010",
+   "release_min": 240.0,
+   "due_min": 406.2,
+   "parts": 5,
+   "finish_min": 304.67266666666666
+  },
+  {
+   "order_id": "O031",
+   "release_min": 240.0,
+   "due_min": 434.4,
+   "parts": 7,
+   "finish_min": 403.93899999999996
+  },
+  {
+   "order_id": "O033",
+   "release_min": 240.0,
+   "due_min": 447.8,
+   "parts": 7,
+   "finish_min": 559.6106666666666
+  }
+ ],
+ "checkpoints_min": [
+  0,
+  60,
+  120,
+  180,
+  240,
+  300,
+  360,
+  420,
+  480
+ ],
+ "orders_arriving": {
+  "0.0": 6,
+  "60.0": 10,
+  "120.0": 10,
+  "180.0": 10,
+  "240.0": 10
+ },
+ "sheets": [
+  {
+   "sequence": 1,
+   "start_min": 0,
+   "end_min": 8.816333333333333,
+   "replan_min": 0,
+   "stock": {
+    "id": "S0021",
+    "width": 1322,
+    "height": 1070,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-A",
+    "offcut": true
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 335.0,
+     "h": 640.0,
+     "part_id": "P00015",
+     "order_id": "O002",
+     "due_min": 252.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 652.0,
+     "w": 1186.0,
+     "h": 288.0,
+     "part_id": "P00016",
+     "order_id": "O002",
+     "due_min": 252.1,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 60.69619805731899,
+   "late_parts": 0
+  },
+  {
+   "sequence": 2,
+   "start_min": 8.816333333333333,
+   "end_min": 17.886,
+   "replan_min": 0,
+   "stock": {
+    "id": "S0018",
+    "width": 1513,
+    "height": 842,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-C",
+    "offcut": true
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1315.0,
+     "h": 640.0,
+     "part_id": "P00017",
+     "order_id": "O002",
+     "due_min": 252.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 652.0,
+     "w": 1120.0,
+     "h": 134.0,
+     "part_id": "P00014",
+     "order_id": "O002",
+     "due_min": 252.1,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 22.156826113508735,
+   "late_parts": 0
+  },
+  {
+   "sequence": 3,
+   "start_min": 37.885999999999996,
+   "end_min": 50.01033333333333,
+   "replan_min": 0,
+   "stock": {
+    "id": "S0049",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-C",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 162.0,
+     "h": 1203.0,
+     "part_id": "P00009",
+     "order_id": "O001",
+     "due_min": 436.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 174.0,
+     "y": 10.0,
+     "w": 143.0,
+     "h": 613.0,
+     "part_id": "P00008",
+     "order_id": "O001",
+     "due_min": 436.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 174.0,
+     "y": 625.0,
+     "w": 762.0,
+     "h": 329.0,
+     "part_id": "P00011",
+     "order_id": "O001",
+     "due_min": 436.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 319.0,
+     "y": 10.0,
+     "w": 324.0,
+     "h": 534.0,
+     "part_id": "P00013",
+     "order_id": "O001",
+     "due_min": 436.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 174.0,
+     "y": 956.0,
+     "w": 766.0,
+     "h": 129.0,
+     "part_id": "P00027",
+     "order_id": "O005",
+     "due_min": 399.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 645.0,
+     "y": 10.0,
+     "w": 229.0,
+     "h": 286.0,
+     "part_id": "P00030",
+     "order_id": "O005",
+     "due_min": 399.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 938.0,
+     "y": 10.0,
+     "w": 673.0,
+     "h": 938.0,
+     "part_id": "P00024",
+     "order_id": "O004",
+     "due_min": 420.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1613.0,
+     "y": 10.0,
+     "w": 775.0,
+     "h": 520.0,
+     "part_id": "P00023",
+     "order_id": "O004",
+     "due_min": 420.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1613.0,
+     "y": 532.0,
+     "w": 761.0,
+     "h": 516.0,
+     "part_id": "P00029",
+     "order_id": "O005",
+     "due_min": 399.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 645.0,
+     "y": 298.0,
+     "w": 103.0,
+     "h": 319.0,
+     "part_id": "P00028",
+     "order_id": "O005",
+     "due_min": 399.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 174.0,
+     "y": 1087.0,
+     "w": 528.0,
+     "h": 126.0,
+     "part_id": "P00031",
+     "order_id": "O005",
+     "due_min": 399.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 942.0,
+     "y": 1050.0,
+     "w": 1448.0,
+     "h": 186.0,
+     "part_id": "P00010",
+     "order_id": "O001",
+     "due_min": 436.7,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 14.68064,
+   "late_parts": 0
+  },
+  {
+   "sequence": 4,
+   "start_min": 50.01033333333333,
+   "end_min": 58.469333333333324,
+   "replan_min": 0,
+   "stock": {
+    "id": "S0067",
+    "width": 619,
+    "height": 1099,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-C",
+    "offcut": true
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 578.0,
+     "h": 316.0,
+     "part_id": "P00026",
+     "order_id": "O005",
+     "due_min": 399.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 328.0,
+     "w": 275.0,
+     "h": 208.0,
+     "part_id": "P00012",
+     "order_id": "O001",
+     "due_min": 436.7,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": [
+    619,
+    561.0
+   ],
+   "waste_pct": 13.696398988065226,
+   "late_parts": 0
+  },
+  {
+   "sequence": 5,
+   "start_min": 58.469333333333324,
+   "end_min": 67.08399999999999,
+   "replan_min": 0,
+   "stock": {
+    "id": "S0066",
+    "width": 1229,
+    "height": 937,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-C",
+    "offcut": true
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1088.0,
+     "h": 756.0,
+     "part_id": "P00025",
+     "order_id": "O004",
+     "due_min": 420.3,
+     "late": false,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 28.573525082647823,
+   "late_parts": 0
+  },
+  {
+   "sequence": 6,
+   "start_min": 67.08399999999999,
+   "end_min": 75.83566666666665,
+   "replan_min": 60,
+   "stock": {
+    "id": "S0065",
+    "width": 832,
+    "height": 662,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-A",
+    "offcut": true
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 81.0,
+     "h": 181.0,
+     "part_id": "P00212",
+     "order_id": "O039",
+     "due_min": 483.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 193.0,
+     "w": 107.0,
+     "h": 154.0,
+     "part_id": "P00034",
+     "order_id": "O006",
+     "due_min": 185.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 93.0,
+     "y": 10.0,
+     "w": 462.0,
+     "h": 104.0,
+     "part_id": "P00213",
+     "order_id": "O039",
+     "due_min": 483.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 119.0,
+     "y": 116.0,
+     "w": 700.0,
+     "h": 466.0,
+     "part_id": "P00032",
+     "order_id": "O006",
+     "due_min": 185.1,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 26.398188763653266,
+   "late_parts": 0
+  },
+  {
+   "sequence": 7,
+   "start_min": 75.83566666666665,
+   "end_min": 88.04733333333331,
+   "replan_min": 60,
+   "stock": {
+    "id": "S0047",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1485.0,
+     "h": 839.0,
+     "part_id": "P00201",
+     "order_id": "O037",
+     "due_min": 516.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 851.0,
+     "w": 1350.0,
+     "h": 183.0,
+     "part_id": "P00037",
+     "order_id": "O006",
+     "due_min": 185.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1036.0,
+     "w": 877.0,
+     "h": 110.0,
+     "part_id": "P00210",
+     "order_id": "O039",
+     "due_min": 483.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1148.0,
+     "w": 333.0,
+     "h": 75.0,
+     "part_id": "P00035",
+     "order_id": "O006",
+     "due_min": 185.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 345.0,
+     "y": 1148.0,
+     "w": 880.0,
+     "h": 90.0,
+     "part_id": "P00199",
+     "order_id": "O037",
+     "due_min": 516.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1362.0,
+     "y": 851.0,
+     "w": 783.0,
+     "h": 216.0,
+     "part_id": "P00200",
+     "order_id": "O037",
+     "due_min": 516.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1227.0,
+     "y": 1069.0,
+     "w": 889.0,
+     "h": 86.0,
+     "part_id": "P00202",
+     "order_id": "O037",
+     "due_min": 516.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 889.0,
+     "y": 1036.0,
+     "w": 325.0,
+     "h": 89.0,
+     "part_id": "P00033",
+     "order_id": "O006",
+     "due_min": 185.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 2147.0,
+     "y": 10.0,
+     "w": 340.0,
+     "h": 476.0,
+     "part_id": "P00134",
+     "order_id": "O025",
+     "due_min": 450.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 2147.0,
+     "y": 488.0,
+     "w": 317.0,
+     "h": 129.0,
+     "part_id": "P00203",
+     "order_id": "O037",
+     "due_min": 516.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1497.0,
+     "y": 10.0,
+     "w": 616.0,
+     "h": 382.0,
+     "part_id": "P00207",
+     "order_id": "O039",
+     "due_min": 483.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1497.0,
+     "y": 619.0,
+     "w": 137.0,
+     "h": 223.0,
+     "part_id": "P00038",
+     "order_id": "O006",
+     "due_min": 185.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1636.0,
+     "y": 394.0,
+     "w": 507.0,
+     "h": 271.0,
+     "part_id": "P00208",
+     "order_id": "O039",
+     "due_min": 483.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1636.0,
+     "y": 667.0,
+     "w": 521.0,
+     "h": 106.0,
+     "part_id": "P00198",
+     "order_id": "O037",
+     "due_min": 516.5,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 15.861248,
+   "late_parts": 0
+  },
+  {
+   "sequence": 8,
+   "start_min": 88.04733333333331,
+   "end_min": 99.13666666666664,
+   "replan_min": 60,
+   "stock": {
+    "id": "S0053",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1353.0,
+     "h": 383.0,
+     "part_id": "P00133",
+     "order_id": "O025",
+     "due_min": 450.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 395.0,
+     "w": 1412.0,
+     "h": 207.0,
+     "part_id": "P00132",
+     "order_id": "O025",
+     "due_min": 450.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 604.0,
+     "w": 1474.0,
+     "h": 204.0,
+     "part_id": "P00135",
+     "order_id": "O025",
+     "due_min": 450.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1424.0,
+     "y": 10.0,
+     "w": 876.0,
+     "h": 517.0,
+     "part_id": "P00209",
+     "order_id": "O039",
+     "due_min": 483.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1486.0,
+     "y": 529.0,
+     "w": 979.0,
+     "h": 289.0,
+     "part_id": "P00211",
+     "order_id": "O039",
+     "due_min": 483.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 810.0,
+     "w": 1471.0,
+     "h": 103.0,
+     "part_id": "P00036",
+     "order_id": "O006",
+     "due_min": 185.1,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": [
+    2500,
+    335.0
+   ],
+   "waste_pct": 9.24752,
+   "late_parts": 0
+  },
+  {
+   "sequence": 9,
+   "start_min": 119.13666666666664,
+   "end_min": 143.3673333333333,
+   "replan_min": 60,
+   "stock": {
+    "id": "S0029",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1480.0,
+     "h": 418.0,
+     "part_id": "P00005",
+     "order_id": "O000",
+     "due_min": 134.7,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 430.0,
+     "w": 568.0,
+     "h": 701.0,
+     "part_id": "P00000",
+     "order_id": "O000",
+     "due_min": 134.7,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1133.0,
+     "w": 527.0,
+     "h": 95.0,
+     "part_id": "P00001",
+     "order_id": "O000",
+     "due_min": 134.7,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 580.0,
+     "y": 430.0,
+     "w": 351.0,
+     "h": 725.0,
+     "part_id": "P00129",
+     "order_id": "O024",
+     "due_min": 150.0,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1492.0,
+     "y": 10.0,
+     "w": 744.0,
+     "h": 1204.0,
+     "part_id": "P00130",
+     "order_id": "O024",
+     "due_min": 150.0,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 539.0,
+     "y": 1157.0,
+     "w": 380.0,
+     "h": 78.0,
+     "part_id": "P00004",
+     "order_id": "O000",
+     "due_min": 134.7,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2238.0,
+     "y": 10.0,
+     "w": 75.0,
+     "h": 865.0,
+     "part_id": "P00131",
+     "order_id": "O024",
+     "due_min": 150.0,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 933.0,
+     "y": 430.0,
+     "w": 442.0,
+     "h": 286.0,
+     "part_id": "P00006",
+     "order_id": "O000",
+     "due_min": 134.7,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2315.0,
+     "y": 10.0,
+     "w": 98.0,
+     "h": 1019.0,
+     "part_id": "P00127",
+     "order_id": "O024",
+     "due_min": 150.0,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 933.0,
+     "y": 718.0,
+     "w": 126.0,
+     "h": 467.0,
+     "part_id": "P00019",
+     "order_id": "O003",
+     "due_min": 406.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1377.0,
+     "y": 430.0,
+     "w": 107.0,
+     "h": 729.0,
+     "part_id": "P00018",
+     "order_id": "O003",
+     "due_min": 406.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 2238.0,
+     "y": 1031.0,
+     "w": 113.0,
+     "h": 121.0,
+     "part_id": "P00128",
+     "order_id": "O024",
+     "due_min": 150.0,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1061.0,
+     "y": 718.0,
+     "w": 247.0,
+     "h": 207.0,
+     "part_id": "P00122",
+     "order_id": "O023",
+     "due_min": 326.1,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 12.33408,
+   "late_parts": 5
+  },
+  {
+   "sequence": 10,
+   "start_min": 143.3673333333333,
+   "end_min": 167.25133333333332,
+   "replan_min": 120,
+   "stock": {
+    "id": "S0035",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 779.0,
+     "h": 1187.0,
+     "part_id": "P00022",
+     "order_id": "O003",
+     "due_min": 406.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 791.0,
+     "y": 10.0,
+     "w": 136.0,
+     "h": 764.0,
+     "part_id": "P00124",
+     "order_id": "O023",
+     "due_min": 326.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 929.0,
+     "y": 10.0,
+     "w": 1331.0,
+     "h": 735.0,
+     "part_id": "P00007",
+     "order_id": "O000",
+     "due_min": 134.7,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 929.0,
+     "y": 747.0,
+     "w": 1459.0,
+     "h": 150.0,
+     "part_id": "P00126",
+     "order_id": "O023",
+     "due_min": 326.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 2262.0,
+     "y": 10.0,
+     "w": 183.0,
+     "h": 692.0,
+     "part_id": "P00085",
+     "order_id": "O015",
+     "due_min": 472.1,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 791.0,
+     "y": 899.0,
+     "w": 324.0,
+     "h": 340.0,
+     "part_id": "P00123",
+     "order_id": "O023",
+     "due_min": 326.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1117.0,
+     "y": 899.0,
+     "w": 1036.0,
+     "h": 120.0,
+     "part_id": "P00039",
+     "order_id": "O007",
+     "due_min": 482.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1117.0,
+     "y": 1021.0,
+     "w": 1065.0,
+     "h": 80.0,
+     "part_id": "P00125",
+     "order_id": "O023",
+     "due_min": 326.1,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1117.0,
+     "y": 1103.0,
+     "w": 601.0,
+     "h": 127.0,
+     "part_id": "P00121",
+     "order_id": "O022",
+     "due_min": 553.1,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 2155.0,
+     "y": 899.0,
+     "w": 198.0,
+     "h": 101.0,
+     "part_id": "P00042",
+     "order_id": "O007",
+     "due_min": 482.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1720.0,
+     "y": 1103.0,
+     "w": 386.0,
+     "h": 119.0,
+     "part_id": "P00021",
+     "order_id": "O003",
+     "due_min": 406.3,
+     "late": false,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 9.942816,
+   "late_parts": 1
+  },
+  {
+   "sequence": 11,
+   "start_min": 167.25133333333332,
+   "end_min": 185.934,
+   "replan_min": 120,
+   "stock": {
+    "id": "S0038",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1302.0,
+     "h": 532.0,
+     "part_id": "P00044",
+     "order_id": "O007",
+     "due_min": 482.9,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 544.0,
+     "w": 699.0,
+     "h": 492.0,
+     "part_id": "P00084",
+     "order_id": "O015",
+     "due_min": 472.1,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 711.0,
+     "y": 544.0,
+     "w": 713.0,
+     "h": 274.0,
+     "part_id": "P00002",
+     "order_id": "O000",
+     "due_min": 134.7,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1426.0,
+     "y": 10.0,
+     "w": 802.0,
+     "h": 1170.0,
+     "part_id": "P00003",
+     "order_id": "O000",
+     "due_min": 134.7,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1038.0,
+     "w": 752.0,
+     "h": 121.0,
+     "part_id": "P00119",
+     "order_id": "O022",
+     "due_min": 553.1,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 2230.0,
+     "y": 10.0,
+     "w": 112.0,
+     "h": 1043.0,
+     "part_id": "P00041",
+     "order_id": "O007",
+     "due_min": 482.9,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 23.901376,
+   "late_parts": 2
+  },
+  {
+   "sequence": 12,
+   "start_min": 205.934,
+   "end_min": 218.49166666666667,
+   "replan_min": 180,
+   "stock": {
+    "id": "S0011",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-C",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 517.0,
+     "h": 531.0,
+     "part_id": "P00237",
+     "order_id": "O043",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 529.0,
+     "y": 10.0,
+     "w": 440.0,
+     "h": 1066.0,
+     "part_id": "P00050",
+     "order_id": "O008",
+     "due_min": 194.2,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 1078.0,
+     "w": 571.0,
+     "h": 125.0,
+     "part_id": "P00232",
+     "order_id": "O042",
+     "due_min": 299.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 971.0,
+     "y": 10.0,
+     "w": 651.0,
+     "h": 892.0,
+     "part_id": "P00223",
+     "order_id": "O041",
+     "due_min": 252.0,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1624.0,
+     "y": 10.0,
+     "w": 657.0,
+     "h": 383.0,
+     "part_id": "P00101",
+     "order_id": "O019",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2283.0,
+     "y": 10.0,
+     "w": 80.0,
+     "h": 1228.0,
+     "part_id": "P00047",
+     "order_id": "O008",
+     "due_min": 194.2,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1624.0,
+     "y": 395.0,
+     "w": 590.0,
+     "h": 740.0,
+     "part_id": "P00104",
+     "order_id": "O019",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 583.0,
+     "y": 1137.0,
+     "w": 770.0,
+     "h": 73.0,
+     "part_id": "P00220",
+     "order_id": "O040",
+     "due_min": 333.9,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 971.0,
+     "y": 904.0,
+     "w": 564.0,
+     "h": 155.0,
+     "part_id": "P00159",
+     "order_id": "O030",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1355.0,
+     "y": 1137.0,
+     "w": 745.0,
+     "h": 71.0,
+     "part_id": "P00227",
+     "order_id": "O041",
+     "due_min": 252.0,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 2365.0,
+     "y": 10.0,
+     "w": 93.0,
+     "h": 939.0,
+     "part_id": "P00160",
+     "order_id": "O030",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2102.0,
+     "y": 1137.0,
+     "w": 169.0,
+     "h": 94.0,
+     "part_id": "P00221",
+     "order_id": "O041",
+     "due_min": 252.0,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 543.0,
+     "w": 110.0,
+     "h": 522.0,
+     "part_id": "P00099",
+     "order_id": "O018",
+     "due_min": 362.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 122.0,
+     "y": 543.0,
+     "w": 394.0,
+     "h": 503.0,
+     "part_id": "P00236",
+     "order_id": "O043",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 12.40176,
+   "late_parts": 8
+  },
+  {
+   "sequence": 13,
+   "start_min": 218.49166666666667,
+   "end_min": 229.14766666666668,
+   "replan_min": 180,
+   "stock": {
+    "id": "S0000",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1380.0,
+     "h": 766.0,
+     "part_id": "P00105",
+     "order_id": "O019",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 778.0,
+     "w": 1121.0,
+     "h": 398.0,
+     "part_id": "P00045",
+     "order_id": "O008",
+     "due_min": 194.2,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1133.0,
+     "y": 778.0,
+     "w": 697.0,
+     "h": 399.0,
+     "part_id": "P00230",
+     "order_id": "O042",
+     "due_min": 299.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1392.0,
+     "y": 10.0,
+     "w": 875.0,
+     "h": 753.0,
+     "part_id": "P00046",
+     "order_id": "O008",
+     "due_min": 194.2,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1832.0,
+     "y": 765.0,
+     "w": 325.0,
+     "h": 356.0,
+     "part_id": "P00049",
+     "order_id": "O008",
+     "due_min": 194.2,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2269.0,
+     "y": 10.0,
+     "w": 131.0,
+     "h": 767.0,
+     "part_id": "P00048",
+     "order_id": "O008",
+     "due_min": 194.2,
+     "late": true,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 14.995424,
+   "late_parts": 5
+  },
+  {
+   "sequence": 14,
+   "start_min": 229.14766666666668,
+   "end_min": 240.5716666666667,
+   "replan_min": 180,
+   "stock": {
+    "id": "S0012",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1374.0,
+     "h": 793.0,
+     "part_id": "P00216",
+     "order_id": "O040",
+     "due_min": 333.9,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1386.0,
+     "y": 10.0,
+     "w": 768.0,
+     "h": 594.0,
+     "part_id": "P00229",
+     "order_id": "O042",
+     "due_min": 299.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 805.0,
+     "w": 1374.0,
+     "h": 157.0,
+     "part_id": "P00137",
+     "order_id": "O026",
+     "due_min": 458.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 964.0,
+     "w": 1251.0,
+     "h": 188.0,
+     "part_id": "P00140",
+     "order_id": "O026",
+     "due_min": 458.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1386.0,
+     "y": 606.0,
+     "w": 403.0,
+     "h": 536.0,
+     "part_id": "P00158",
+     "order_id": "O030",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2156.0,
+     "y": 10.0,
+     "w": 128.0,
+     "h": 977.0,
+     "part_id": "P00234",
+     "order_id": "O042",
+     "due_min": 299.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 2286.0,
+     "y": 10.0,
+     "w": 151.0,
+     "h": 840.0,
+     "part_id": "P00136",
+     "order_id": "O026",
+     "due_min": 458.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1791.0,
+     "y": 606.0,
+     "w": 161.0,
+     "h": 577.0,
+     "part_id": "P00138",
+     "order_id": "O026",
+     "due_min": 458.3,
+     "late": false,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 18.160608,
+   "late_parts": 1
+  },
+  {
+   "sequence": 15,
+   "start_min": 240.5716666666667,
+   "end_min": 252.29666666666668,
+   "replan_min": 240,
+   "stock": {
+    "id": "S0003",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1473.0,
+     "h": 307.0,
+     "part_id": "P00222",
+     "order_id": "O041",
+     "due_min": 252.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 319.0,
+     "w": 1472.0,
+     "h": 513.0,
+     "part_id": "P00102",
+     "order_id": "O019",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1485.0,
+     "y": 10.0,
+     "w": 775.0,
+     "h": 1094.0,
+     "part_id": "P00103",
+     "order_id": "O019",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2262.0,
+     "y": 10.0,
+     "w": 186.0,
+     "h": 1210.0,
+     "part_id": "P00233",
+     "order_id": "O042",
+     "due_min": 299.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1106.0,
+     "w": 1392.0,
+     "h": 123.0,
+     "part_id": "P00098",
+     "order_id": "O018",
+     "due_min": 362.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 834.0,
+     "w": 1154.0,
+     "h": 111.0,
+     "part_id": "P00228",
+     "order_id": "O042",
+     "due_min": 299.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 947.0,
+     "w": 1242.0,
+     "h": 123.0,
+     "part_id": "P00074",
+     "order_id": "O013",
+     "due_min": 330.0,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 12.565344,
+   "late_parts": 3
+  },
+  {
+   "sequence": 16,
+   "start_min": 252.29666666666668,
+   "end_min": 261.65833333333336,
+   "replan_min": 240,
+   "stock": {
+    "id": "S0019",
+    "width": 1142,
+    "height": 1071,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-A",
+    "offcut": true
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 410.0,
+     "h": 733.0,
+     "part_id": "P00226",
+     "order_id": "O041",
+     "due_min": 252.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 422.0,
+     "y": 10.0,
+     "w": 612.0,
+     "h": 134.0,
+     "part_id": "P00139",
+     "order_id": "O026",
+     "due_min": 458.3,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 422.0,
+     "y": 146.0,
+     "w": 340.0,
+     "h": 867.0,
+     "part_id": "P00231",
+     "order_id": "O042",
+     "due_min": 299.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 764.0,
+     "y": 146.0,
+     "w": 289.0,
+     "h": 700.0,
+     "part_id": "P00225",
+     "order_id": "O041",
+     "due_min": 252.0,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 28.08184569799899,
+   "late_parts": 2
+  },
+  {
+   "sequence": 17,
+   "start_min": 261.65833333333336,
+   "end_min": 272.7296666666667,
+   "replan_min": 240,
+   "stock": {
+    "id": "S0001",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 467.0,
+     "h": 1018.0,
+     "part_id": "P00100",
+     "order_id": "O018",
+     "due_min": 362.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 479.0,
+     "y": 10.0,
+     "w": 1324.0,
+     "h": 751.0,
+     "part_id": "P00075",
+     "order_id": "O013",
+     "due_min": 330.0,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1805.0,
+     "y": 10.0,
+     "w": 585.0,
+     "h": 924.0,
+     "part_id": "P00235",
+     "order_id": "O042",
+     "due_min": 299.3,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 479.0,
+     "y": 936.0,
+     "w": 1009.0,
+     "h": 277.0,
+     "part_id": "P00224",
+     "order_id": "O041",
+     "due_min": 252.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 479.0,
+     "y": 763.0,
+     "w": 892.0,
+     "h": 130.0,
+     "part_id": "P00068",
+     "order_id": "O012",
+     "due_min": 383.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1030.0,
+     "w": 453.0,
+     "h": 182.0,
+     "part_id": "P00067",
+     "order_id": "O012",
+     "due_min": 383.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1490.0,
+     "y": 936.0,
+     "w": 930.0,
+     "h": 272.0,
+     "part_id": "P00062",
+     "order_id": "O010",
+     "due_min": 406.2,
+     "late": false,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 12.283872,
+   "late_parts": 1
+  },
+  {
+   "sequence": 18,
+   "start_min": 272.7296666666667,
+   "end_min": 283.36533333333335,
+   "replan_min": 240,
+   "stock": {
+    "id": "S0006",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1408.0,
+     "h": 640.0,
+     "part_id": "P00217",
+     "order_id": "O040",
+     "due_min": 333.9,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1420.0,
+     "y": 10.0,
+     "w": 801.0,
+     "h": 601.0,
+     "part_id": "P00219",
+     "order_id": "O040",
+     "due_min": 333.9,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 652.0,
+     "w": 803.0,
+     "h": 501.0,
+     "part_id": "P00215",
+     "order_id": "O040",
+     "due_min": 333.9,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 815.0,
+     "y": 652.0,
+     "w": 1399.0,
+     "h": 549.0,
+     "part_id": "P00076",
+     "order_id": "O013",
+     "due_min": 330.0,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 2223.0,
+     "y": 10.0,
+     "w": 198.0,
+     "h": 1007.0,
+     "part_id": "P00069",
+     "order_id": "O012",
+     "due_min": 383.7,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 11.927648,
+   "late_parts": 0
+  },
+  {
+   "sequence": 19,
+   "start_min": 283.36533333333335,
+   "end_min": 294.2316666666667,
+   "replan_min": 240,
+   "stock": {
+    "id": "S0004",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 674.0,
+     "h": 961.0,
+     "part_id": "P00218",
+     "order_id": "O040",
+     "due_min": 333.9,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 686.0,
+     "y": 10.0,
+     "w": 849.0,
+     "h": 1128.0,
+     "part_id": "P00214",
+     "order_id": "O040",
+     "due_min": 333.9,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1537.0,
+     "y": 10.0,
+     "w": 402.0,
+     "h": 1223.0,
+     "part_id": "P00073",
+     "order_id": "O013",
+     "due_min": 330.0,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1941.0,
+     "y": 10.0,
+     "w": 353.0,
+     "h": 749.0,
+     "part_id": "P00070",
+     "order_id": "O012",
+     "due_min": 383.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1941.0,
+     "y": 761.0,
+     "w": 486.0,
+     "h": 389.0,
+     "part_id": "P00066",
+     "order_id": "O012",
+     "due_min": 383.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1140.0,
+     "w": 1316.0,
+     "h": 69.0,
+     "part_id": "P00059",
+     "order_id": "O010",
+     "due_min": 406.2,
+     "late": false,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 15.478816,
+   "late_parts": 0
+  },
+  {
+   "sequence": 20,
+   "start_min": 294.2316666666667,
+   "end_min": 304.67266666666666,
+   "replan_min": 240,
+   "stock": {
+    "id": "S0014",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 3.0,
+    "heat": "H304SS-3-C",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1412.0,
+     "h": 740.0,
+     "part_id": "P00071",
+     "order_id": "O012",
+     "due_min": 383.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 752.0,
+     "w": 365.0,
+     "h": 396.0,
+     "part_id": "P00072",
+     "order_id": "O012",
+     "due_min": 383.7,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1424.0,
+     "y": 10.0,
+     "w": 578.0,
+     "h": 1160.0,
+     "part_id": "P00058",
+     "order_id": "O010",
+     "due_min": 406.2,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 2004.0,
+     "y": 10.0,
+     "w": 413.0,
+     "h": 1092.0,
+     "part_id": "P00060",
+     "order_id": "O010",
+     "due_min": 406.2,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 377.0,
+     "y": 752.0,
+     "w": 1036.0,
+     "h": 131.0,
+     "part_id": "P00061",
+     "order_id": "O010",
+     "due_min": 406.2,
+     "late": false,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 21.708416,
+   "late_parts": 0
+  },
+  {
+   "sequence": 21,
+   "start_min": 324.67266666666666,
+   "end_min": 336.69866666666667,
+   "replan_min": 300,
+   "stock": {
+    "id": "S0045",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 371.0,
+     "h": 526.0,
+     "part_id": "P00245",
+     "order_id": "O045",
+     "due_min": 395.5,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 383.0,
+     "y": 10.0,
+     "w": 147.0,
+     "h": 1043.0,
+     "part_id": "P00109",
+     "order_id": "O020",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1055.0,
+     "w": 764.0,
+     "h": 174.0,
+     "part_id": "P00054",
+     "order_id": "O009",
+     "due_min": 329.8,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 538.0,
+     "w": 148.0,
+     "h": 462.0,
+     "part_id": "P00152",
+     "order_id": "O029",
+     "due_min": 416.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 532.0,
+     "y": 10.0,
+     "w": 807.0,
+     "h": 855.0,
+     "part_id": "P00055",
+     "order_id": "O009",
+     "due_min": 329.8,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 776.0,
+     "y": 867.0,
+     "w": 849.0,
+     "h": 368.0,
+     "part_id": "P00204",
+     "order_id": "O038",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1627.0,
+     "y": 10.0,
+     "w": 856.0,
+     "h": 1140.0,
+     "part_id": "P00115",
+     "order_id": "O021",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1341.0,
+     "y": 10.0,
+     "w": 97.0,
+     "h": 731.0,
+     "part_id": "P00106",
+     "order_id": "O020",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1440.0,
+     "y": 10.0,
+     "w": 174.0,
+     "h": 163.0,
+     "part_id": "P00111",
+     "order_id": "O020",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1627.0,
+     "y": 1152.0,
+     "w": 771.0,
+     "h": 84.0,
+     "part_id": "P00065",
+     "order_id": "O011",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1440.0,
+     "y": 175.0,
+     "w": 113.0,
+     "h": 608.0,
+     "part_id": "P00153",
+     "order_id": "O029",
+     "due_min": 416.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 160.0,
+     "y": 538.0,
+     "w": 110.0,
+     "h": 491.0,
+     "part_id": "P00063",
+     "order_id": "O011",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 272.0,
+     "y": 538.0,
+     "w": 96.0,
+     "h": 130.0,
+     "part_id": "P00151",
+     "order_id": "O029",
+     "due_min": 416.5,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 9.527584,
+   "late_parts": 9
+  },
+  {
+   "sequence": 22,
+   "start_min": 336.69866666666667,
+   "end_min": 349.35,
+   "replan_min": 300,
+   "stock": {
+    "id": "S0061",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-C",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 93.0,
+     "h": 1137.0,
+     "part_id": "P00110",
+     "order_id": "O020",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 105.0,
+     "y": 10.0,
+     "w": 383.0,
+     "h": 679.0,
+     "part_id": "P00155",
+     "order_id": "O029",
+     "due_min": 416.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 105.0,
+     "y": 691.0,
+     "w": 1294.0,
+     "h": 138.0,
+     "part_id": "P00157",
+     "order_id": "O029",
+     "due_min": 416.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1401.0,
+     "y": 10.0,
+     "w": 729.0,
+     "h": 1178.0,
+     "part_id": "P00242",
+     "order_id": "O045",
+     "due_min": 395.5,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 105.0,
+     "y": 831.0,
+     "w": 502.0,
+     "h": 376.0,
+     "part_id": "P00117",
+     "order_id": "O021",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 490.0,
+     "y": 10.0,
+     "w": 369.0,
+     "h": 673.0,
+     "part_id": "P00187",
+     "order_id": "O035",
+     "due_min": 365.4,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 2132.0,
+     "y": 10.0,
+     "w": 166.0,
+     "h": 944.0,
+     "part_id": "P00142",
+     "order_id": "O027",
+     "due_min": 455.1,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 609.0,
+     "y": 831.0,
+     "w": 685.0,
+     "h": 371.0,
+     "part_id": "P00163",
+     "order_id": "O031",
+     "due_min": 434.4,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 2300.0,
+     "y": 10.0,
+     "w": 63.0,
+     "h": 935.0,
+     "part_id": "P00064",
+     "order_id": "O011",
+     "due_min": 210.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 861.0,
+     "y": 10.0,
+     "w": 516.0,
+     "h": 378.0,
+     "part_id": "P00141",
+     "order_id": "O027",
+     "due_min": 455.1,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 861.0,
+     "y": 390.0,
+     "w": 471.0,
+     "h": 187.0,
+     "part_id": "P00205",
+     "order_id": "O038",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2365.0,
+     "y": 10.0,
+     "w": 85.0,
+     "h": 554.0,
+     "part_id": "P00243",
+     "order_id": "O045",
+     "due_min": 395.5,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 2132.0,
+     "y": 956.0,
+     "w": 215.0,
+     "h": 229.0,
+     "part_id": "P00161",
+     "order_id": "O031",
+     "due_min": 434.4,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 861.0,
+     "y": 579.0,
+     "w": 507.0,
+     "h": 97.0,
+     "part_id": "P00167",
+     "order_id": "O031",
+     "due_min": 434.4,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 12.364992,
+   "late_parts": 4
+  },
+  {
+   "sequence": 23,
+   "start_min": 349.35,
+   "end_min": 360.59933333333333,
+   "replan_min": 300,
+   "stock": {
+    "id": "S0059",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 846.0,
+     "h": 874.0,
+     "part_id": "P00052",
+     "order_id": "O009",
+     "due_min": 329.8,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 858.0,
+     "y": 10.0,
+     "w": 676.0,
+     "h": 856.0,
+     "part_id": "P00108",
+     "order_id": "O020",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1536.0,
+     "y": 10.0,
+     "w": 821.0,
+     "h": 423.0,
+     "part_id": "P00154",
+     "order_id": "O029",
+     "due_min": 416.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 886.0,
+     "w": 1255.0,
+     "h": 172.0,
+     "part_id": "P00114",
+     "order_id": "O021",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 1060.0,
+     "w": 1412.0,
+     "h": 109.0,
+     "part_id": "P00053",
+     "order_id": "O009",
+     "due_min": 329.8,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1536.0,
+     "y": 435.0,
+     "w": 606.0,
+     "h": 697.0,
+     "part_id": "P00107",
+     "order_id": "O020",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2144.0,
+     "y": 435.0,
+     "w": 244.0,
+     "h": 757.0,
+     "part_id": "P00112",
+     "order_id": "O020",
+     "due_min": 210.0,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 15.449568,
+   "late_parts": 6
+  },
+  {
+   "sequence": 24,
+   "start_min": 360.59933333333333,
+   "end_min": 372.39666666666665,
+   "replan_min": 360,
+   "stock": {
+    "id": "S0056",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1351.0,
+     "h": 215.0,
+     "part_id": "P00051",
+     "order_id": "O009",
+     "due_min": 329.8,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 227.0,
+     "w": 1379.0,
+     "h": 636.0,
+     "part_id": "P00190",
+     "order_id": "O035",
+     "due_min": 365.4,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1391.0,
+     "y": 10.0,
+     "w": 862.0,
+     "h": 622.0,
+     "part_id": "P00113",
+     "order_id": "O021",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 865.0,
+     "w": 1243.0,
+     "h": 167.0,
+     "part_id": "P00056",
+     "order_id": "O009",
+     "due_min": 329.8,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 1034.0,
+     "w": 1436.0,
+     "h": 174.0,
+     "part_id": "P00057",
+     "order_id": "O009",
+     "due_min": 329.8,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1391.0,
+     "y": 634.0,
+     "w": 650.0,
+     "h": 379.0,
+     "part_id": "P00191",
+     "order_id": "O035",
+     "due_min": 365.4,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1448.0,
+     "y": 1015.0,
+     "w": 756.0,
+     "h": 167.0,
+     "part_id": "P00206",
+     "order_id": "O038",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2255.0,
+     "y": 10.0,
+     "w": 187.0,
+     "h": 1168.0,
+     "part_id": "P00189",
+     "order_id": "O035",
+     "due_min": 365.4,
+     "late": true,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 11.931648,
+   "late_parts": 8
+  },
+  {
+   "sequence": 25,
+   "start_min": 372.39666666666665,
+   "end_min": 383.45266666666663,
+   "replan_min": 360,
+   "stock": {
+    "id": "S0054",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1305.0,
+     "h": 507.0,
+     "part_id": "P00118",
+     "order_id": "O021",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 519.0,
+     "w": 1255.0,
+     "h": 615.0,
+     "part_id": "P00188",
+     "order_id": "O035",
+     "due_min": 365.4,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1267.0,
+     "y": 519.0,
+     "w": 1207.0,
+     "h": 506.0,
+     "part_id": "P00162",
+     "order_id": "O031",
+     "due_min": 434.4,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1317.0,
+     "y": 10.0,
+     "w": 844.0,
+     "h": 236.0,
+     "part_id": "P00116",
+     "order_id": "O021",
+     "due_min": 270.0,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 1136.0,
+     "w": 1243.0,
+     "h": 91.0,
+     "part_id": "P00192",
+     "order_id": "O035",
+     "due_min": 365.4,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2163.0,
+     "y": 10.0,
+     "w": 326.0,
+     "h": 470.0,
+     "part_id": "P00193",
+     "order_id": "O035",
+     "due_min": 365.4,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1267.0,
+     "y": 1027.0,
+     "w": 414.0,
+     "h": 149.0,
+     "part_id": "P00186",
+     "order_id": "O035",
+     "due_min": 365.4,
+     "late": true,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 17.71504,
+   "late_parts": 6
+  },
+  {
+   "sequence": 26,
+   "start_min": 383.45266666666663,
+   "end_min": 394.37499999999994,
+   "replan_min": 360,
+   "stock": {
+    "id": "S0060",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 731.0,
+     "h": 1212.0,
+     "part_id": "P00156",
+     "order_id": "O029",
+     "due_min": 416.5,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 743.0,
+     "y": 10.0,
+     "w": 518.0,
+     "h": 1135.0,
+     "part_id": "P00247",
+     "order_id": "O045",
+     "due_min": 395.5,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1263.0,
+     "y": 10.0,
+     "w": 830.0,
+     "h": 433.0,
+     "part_id": "P00244",
+     "order_id": "O045",
+     "due_min": 395.5,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 2095.0,
+     "y": 10.0,
+     "w": 329.0,
+     "h": 473.0,
+     "part_id": "P00248",
+     "order_id": "O045",
+     "due_min": 395.5,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 743.0,
+     "y": 1147.0,
+     "w": 1430.0,
+     "h": 86.0,
+     "part_id": "P00246",
+     "order_id": "O045",
+     "due_min": 395.5,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 1263.0,
+     "y": 485.0,
+     "w": 984.0,
+     "h": 606.0,
+     "part_id": "P00241",
+     "order_id": "O045",
+     "due_min": 395.5,
+     "late": false,
+     "certified": false
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 13.337824,
+   "late_parts": 0
+  },
+  {
+   "sequence": 27,
+   "start_min": 394.37499999999994,
+   "end_min": 403.93899999999996,
+   "replan_min": 360,
+   "stock": {
+    "id": "S0062",
+    "width": 2500,
+    "height": 1250,
+    "grade": "S275",
+    "thickness": 3.0,
+    "heat": "HS275-3-A",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1375.0,
+     "h": 458.0,
+     "part_id": "P00165",
+     "order_id": "O031",
+     "due_min": 434.4,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 470.0,
+     "w": 1384.0,
+     "h": 173.0,
+     "part_id": "P00164",
+     "order_id": "O031",
+     "due_min": 434.4,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1396.0,
+     "y": 10.0,
+     "w": 139.0,
+     "h": 1163.0,
+     "part_id": "P00166",
+     "order_id": "O031",
+     "due_min": 434.4,
+     "late": false,
+     "certified": true
+    }
+   ],
+   "remnant": [
+    963.0,
+    1250
+   ],
+   "waste_pct": 28.493152,
+   "late_parts": 0
+  },
+  {
+   "sequence": 28,
+   "start_min": 440.0,
+   "end_min": 466.54266666666666,
+   "replan_min": 420,
+   "stock": {
+    "id": "S0026",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 299.0,
+     "h": 650.0,
+     "part_id": "P00240",
+     "order_id": "O044",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 662.0,
+     "w": 615.0,
+     "h": 447.0,
+     "part_id": "P00083",
+     "order_id": "O015",
+     "due_min": 472.1,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 1111.0,
+     "w": 787.0,
+     "h": 119.0,
+     "part_id": "P00148",
+     "order_id": "O028",
+     "due_min": 354.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 627.0,
+     "y": 10.0,
+     "w": 850.0,
+     "h": 1004.0,
+     "part_id": "P00097",
+     "order_id": "O017",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1479.0,
+     "y": 10.0,
+     "w": 801.0,
+     "h": 407.0,
+     "part_id": "P00239",
+     "order_id": "O044",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 627.0,
+     "y": 1016.0,
+     "w": 1055.0,
+     "h": 93.0,
+     "part_id": "P00020",
+     "order_id": "O003",
+     "due_min": 406.3,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1479.0,
+     "y": 419.0,
+     "w": 131.0,
+     "h": 591.0,
+     "part_id": "P00238",
+     "order_id": "O044",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 311.0,
+     "y": 10.0,
+     "w": 302.0,
+     "h": 99.0,
+     "part_id": "P00169",
+     "order_id": "O032",
+     "due_min": 475.2,
+     "late": false,
+     "certified": true
+    },
+    {
+     "x": 1684.0,
+     "y": 419.0,
+     "w": 804.0,
+     "h": 370.0,
+     "part_id": "P00182",
+     "order_id": "O034",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1684.0,
+     "y": 791.0,
+     "w": 530.0,
+     "h": 347.0,
+     "part_id": "P00094",
+     "order_id": "O017",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 311.0,
+     "y": 111.0,
+     "w": 203.0,
+     "h": 534.0,
+     "part_id": "P00197",
+     "order_id": "O036",
+     "due_min": 383.9,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 799.0,
+     "y": 1140.0,
+     "w": 421.0,
+     "h": 89.0,
+     "part_id": "P00095",
+     "order_id": "O017",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2216.0,
+     "y": 791.0,
+     "w": 271.0,
+     "h": 426.0,
+     "part_id": "P00079",
+     "order_id": "O014",
+     "due_min": 330.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1222.0,
+     "y": 1140.0,
+     "w": 373.0,
+     "h": 91.0,
+     "part_id": "P00150",
+     "order_id": "O028",
+     "due_min": 354.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2282.0,
+     "y": 10.0,
+     "w": 153.0,
+     "h": 122.0,
+     "part_id": "P00080",
+     "order_id": "O014",
+     "due_min": 330.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1597.0,
+     "y": 1140.0,
+     "w": 163.0,
+     "h": 80.0,
+     "part_id": "P00179",
+     "order_id": "O034",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1762.0,
+     "y": 1140.0,
+     "w": 180.0,
+     "h": 96.0,
+     "part_id": "P00092",
+     "order_id": "O016",
+     "due_min": 346.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2282.0,
+     "y": 134.0,
+     "w": 194.0,
+     "h": 210.0,
+     "part_id": "P00096",
+     "order_id": "O017",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 9.948,
+   "late_parts": 16
+  },
+  {
+   "sequence": 29,
+   "start_min": 466.54266666666666,
+   "end_min": 493.34,
+   "replan_min": 420,
+   "stock": {
+    "id": "S0032",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-B",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1457.0,
+     "h": 280.0,
+     "part_id": "P00183",
+     "order_id": "O034",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1469.0,
+     "y": 10.0,
+     "w": 675.0,
+     "h": 1157.0,
+     "part_id": "P00180",
+     "order_id": "O034",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 292.0,
+     "w": 1050.0,
+     "h": 425.0,
+     "part_id": "P00086",
+     "order_id": "O015",
+     "due_min": 472.1,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 2146.0,
+     "y": 10.0,
+     "w": 184.0,
+     "h": 990.0,
+     "part_id": "P00181",
+     "order_id": "O034",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1062.0,
+     "y": 292.0,
+     "w": 303.0,
+     "h": 930.0,
+     "part_id": "P00195",
+     "order_id": "O036",
+     "due_min": 383.9,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 10.0,
+     "y": 719.0,
+     "w": 1044.0,
+     "h": 173.0,
+     "part_id": "P00168",
+     "order_id": "O032",
+     "due_min": 475.2,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 894.0,
+     "w": 964.0,
+     "h": 176.0,
+     "part_id": "P00171",
+     "order_id": "O032",
+     "due_min": 475.2,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 1072.0,
+     "w": 993.0,
+     "h": 167.0,
+     "part_id": "P00170",
+     "order_id": "O032",
+     "due_min": 475.2,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2332.0,
+     "y": 10.0,
+     "w": 152.0,
+     "h": 829.0,
+     "part_id": "P00149",
+     "order_id": "O028",
+     "due_min": 354.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1367.0,
+     "y": 292.0,
+     "w": 89.0,
+     "h": 888.0,
+     "part_id": "P00082",
+     "order_id": "O014",
+     "due_min": 330.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1458.0,
+     "y": 1169.0,
+     "w": 801.0,
+     "h": 67.0,
+     "part_id": "P00147",
+     "order_id": "O028",
+     "due_min": 354.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2332.0,
+     "y": 841.0,
+     "w": 152.0,
+     "h": 152.0,
+     "part_id": "P00184",
+     "order_id": "O034",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 7.294304,
+   "late_parts": 12
+  },
+  {
+   "sequence": 30,
+   "start_min": 493.34,
+   "end_min": 512.948,
+   "replan_min": 480,
+   "stock": {
+    "id": "S0039",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-C",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1363.0,
+     "h": 658.0,
+     "part_id": "P00089",
+     "order_id": "O016",
+     "due_min": 346.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 670.0,
+     "w": 1487.0,
+     "h": 239.0,
+     "part_id": "P00088",
+     "order_id": "O016",
+     "due_min": 346.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1375.0,
+     "y": 10.0,
+     "w": 705.0,
+     "h": 626.0,
+     "part_id": "P00185",
+     "order_id": "O034",
+     "due_min": 270.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 911.0,
+     "w": 881.0,
+     "h": 284.0,
+     "part_id": "P00040",
+     "order_id": "O007",
+     "due_min": 482.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 893.0,
+     "y": 911.0,
+     "w": 1045.0,
+     "h": 174.0,
+     "part_id": "P00177",
+     "order_id": "O033",
+     "due_min": 447.8,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 893.0,
+     "y": 1087.0,
+     "w": 1099.0,
+     "h": 145.0,
+     "part_id": "P00087",
+     "order_id": "O016",
+     "due_min": 346.9,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": [
+    418.0,
+    1250
+   ],
+   "waste_pct": 10.161088,
+   "late_parts": 6
+  },
+  {
+   "sequence": 31,
+   "start_min": 512.948,
+   "end_min": 533.66,
+   "replan_min": 480,
+   "stock": {
+    "id": "S0024",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-C",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 405.0,
+     "h": 1107.0,
+     "part_id": "P00196",
+     "order_id": "O036",
+     "due_min": 383.9,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 417.0,
+     "y": 10.0,
+     "w": 425.0,
+     "h": 762.0,
+     "part_id": "P00078",
+     "order_id": "O014",
+     "due_min": 330.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 844.0,
+     "y": 10.0,
+     "w": 727.0,
+     "h": 805.0,
+     "part_id": "P00194",
+     "order_id": "O036",
+     "due_min": 383.9,
+     "late": true,
+     "certified": false
+    },
+    {
+     "x": 1573.0,
+     "y": 10.0,
+     "w": 636.0,
+     "h": 555.0,
+     "part_id": "P00178",
+     "order_id": "O033",
+     "due_min": 447.8,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 417.0,
+     "y": 774.0,
+     "w": 389.0,
+     "h": 452.0,
+     "part_id": "P00120",
+     "order_id": "O022",
+     "due_min": 553.1,
+     "late": false,
+     "certified": false
+    },
+    {
+     "x": 808.0,
+     "y": 817.0,
+     "w": 677.0,
+     "h": 386.0,
+     "part_id": "P00081",
+     "order_id": "O014",
+     "due_min": 330.0,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1573.0,
+     "y": 567.0,
+     "w": 781.0,
+     "h": 622.0,
+     "part_id": "P00043",
+     "order_id": "O007",
+     "due_min": 482.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2356.0,
+     "y": 10.0,
+     "w": 129.0,
+     "h": 676.0,
+     "part_id": "P00077",
+     "order_id": "O014",
+     "due_min": 330.0,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 12.942848,
+   "late_parts": 7
+  },
+  {
+   "sequence": 32,
+   "start_min": 533.66,
+   "end_min": 559.6106666666666,
+   "replan_min": 480,
+   "stock": {
+    "id": "S0036",
+    "width": 2500,
+    "height": 1250,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-C",
+    "offcut": false
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 1385.0,
+     "h": 168.0,
+     "part_id": "P00172",
+     "order_id": "O033",
+     "due_min": 447.8,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 180.0,
+     "w": 1327.0,
+     "h": 239.0,
+     "part_id": "P00176",
+     "order_id": "O033",
+     "due_min": 447.8,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 10.0,
+     "y": 421.0,
+     "w": 744.0,
+     "h": 819.0,
+     "part_id": "P00146",
+     "order_id": "O028",
+     "due_min": 354.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1339.0,
+     "y": 180.0,
+     "w": 1142.0,
+     "h": 376.0,
+     "part_id": "P00093",
+     "order_id": "O016",
+     "due_min": 346.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 756.0,
+     "y": 421.0,
+     "w": 314.0,
+     "h": 724.0,
+     "part_id": "P00175",
+     "order_id": "O033",
+     "due_min": 447.8,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1072.0,
+     "y": 558.0,
+     "w": 1347.0,
+     "h": 136.0,
+     "part_id": "P00174",
+     "order_id": "O033",
+     "due_min": 447.8,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1072.0,
+     "y": 696.0,
+     "w": 831.0,
+     "h": 399.0,
+     "part_id": "P00143",
+     "order_id": "O028",
+     "due_min": 354.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 756.0,
+     "y": 1147.0,
+     "w": 1388.0,
+     "h": 81.0,
+     "part_id": "P00090",
+     "order_id": "O016",
+     "due_min": 346.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 2146.0,
+     "y": 696.0,
+     "w": 174.0,
+     "h": 497.0,
+     "part_id": "P00173",
+     "order_id": "O033",
+     "due_min": 447.8,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1397.0,
+     "y": 10.0,
+     "w": 485.0,
+     "h": 158.0,
+     "part_id": "P00091",
+     "order_id": "O016",
+     "due_min": 346.9,
+     "late": true,
+     "certified": true
+    },
+    {
+     "x": 1884.0,
+     "y": 10.0,
+     "w": 588.0,
+     "h": 141.0,
+     "part_id": "P00145",
+     "order_id": "O028",
+     "due_min": 354.9,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 13.948736,
+   "late_parts": 11
+  },
+  {
+   "sequence": 33,
+   "start_min": 559.6106666666666,
+   "end_min": 569.6306666666666,
+   "replan_min": 480,
+   "stock": {
+    "id": "S0040",
+    "width": 1148,
+    "height": 648,
+    "grade": "304SS",
+    "thickness": 10.0,
+    "heat": "H304SS-10-B",
+    "offcut": true
+   },
+   "parts": [
+    {
+     "x": 10.0,
+     "y": 10.0,
+     "w": 994.0,
+     "h": 521.0,
+     "part_id": "P00144",
+     "order_id": "O028",
+     "due_min": 354.9,
+     "late": true,
+     "certified": true
+    }
+   ],
+   "remnant": null,
+   "waste_pct": 30.38429689852454,
+   "late_parts": 1
+  }
+ ],
+ "outcome": {
+  "unplaced_parts": 0,
+  "full_sheets": 26,
+  "material_cost": 13590.216749,
+  "scrap_m2": 13.796833999999997,
+  "changeovers": 5,
+  "heat_mixes": 21,
+  "weighted_tardiness_h": 248.7530666666668,
+  "late_orders": 24,
+  "finish_h": 9.493844444444443
+ }
+}

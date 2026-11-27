@@ -181,7 +181,7 @@ viz.plot_regret_heatmap(
 # Cost-only search wins on material and loses on everything to do with
 # time and traceability. Weighted sum and HFF share the material gains. HFF
 # then pulls further ahead on lateness: weighted tardiness 0.11 vs 0.25 and
-# late orders 0.06 vs 0.15. Heat mixing remains the hardest objective for
+# late orders 0.04 vs 0.15. Heat mixing remains the hardest objective for
 # every search method. If traceability is mandatory, make it a hard tier:
 # `tiers=("unplaced_parts", "full_sheets", "heat_mixes")`.
 
@@ -253,17 +253,19 @@ viz.plot_schedule(problem, plans);
 # every order known. This is *not* the changing-orders simulation in
 # section 4.
 #
-# **How to read each sheet:**
+# **How to read each sheet** (the same scheme is used in section 4):
 #
 # - **Title:** the sheet's position in the cutting sequence, when the
-#   machine cuts it (hours from shift start), and how many of its parts
-#   are late.
-# - **Green part:** it finishes by its order's due time.
-# - **Red part:** it finishes after its due time. A part is finished when
-#   its whole sheet has been cut.
+#   machine cuts it (hours from shift start), its waste %, and how many of
+#   its parts are late.
+# - **Light blue:** a part.
+# - **Red:** waste, meaning material cut away and not kept (kerf, edge
+#   margins, unusable offcut).
+# - **Thick dark outline:** a part that finishes after its order's due
+#   time. A part is finished when its whole sheet has been cut.
 # - **Hatched part:** a certified order (heat traceability).
 # - **Dashed outline:** an inventory offcut rather than a full sheet.
-# - **Dotted strip:** a reusable remnant kept for stock.
+# - **Dotted strip:** a reusable remnant kept for stock (not waste).
 #
 # Kerf and edge margins are respected, and every layout passed the
 # independent validator.
@@ -278,7 +280,7 @@ viz.plot_layouts(problem, compare, max_sheets=6, first_sheet=0);
 
 # %% [markdown]
 # The second chart jumps to **sheets 13–18, cut roughly 2.5 to 5 hours into
-# the shift**. This explains the red. The order book holds about 5.8 hours
+# the shift**, where most parts have a thick outline (late). The order book holds about 5.8 hours
 # of cutting, but its due times fall between 1.0 and 6.2 hours (the
 # synthetic generator deliberately sets them tighter than the workload).
 # By mid-shift, many orders are already past due **whatever plan is
@@ -316,6 +318,49 @@ print("All plans valid: no overlaps, kerf and margins kept, material matched.")
 shift_cp = pd.read_csv(RESULTS / "shift_checkpoints.csv")
 shift_out = pd.read_csv(RESULTS / "shift_outcomes.csv")
 viz.plot_shift_dimensions(shift_cp);
+
+# %% [markdown]
+# ### One shift, hour by hour
+#
+# This is one simulated shift, re-planned every hour. When orders arrive:
+#
+# 1. Every sheet the machine has **already started is kept**, so those
+#    layouts are fixed.
+# 2. Every part **not yet cut** (waiting earlier orders plus the new ones)
+#    is **laid out again from scratch** onto the stock still on the rack.
+#
+# The timeline puts everything on one time axis:
+#
+# - **Top lane:** the cutting machine. Each bar is one sheet, coloured by
+#   the hourly re-plan that produced its layout. Hatched gaps are the
+#   machine idle during a material change.
+# - **One row per customer order:** a grey line from when the order
+#   **arrived** to when it was **due** (tick), and a dot where its last
+#   part was **finished**. If it finished late, the **orange** segment
+#   runs from the due time to the finish, which is how late it was.
+# - **Bottom panel:** waste % for each sheet (red).
+#
+# The day record comes from `scripts/run_shift_day.py` (seed 0, full
+# search budget at every re-plan).
+
+# %%
+import json
+
+day = json.loads((RESULTS / "shift_day_seed0.json").read_text())
+print(f"{len(day['orders'])} orders, {len(day['sheets'])} sheets cut, "
+      f"{sum(o['finish_min'] > o['due_min'] for o in day['orders'])} orders finished late")
+viz.plot_day_timeline(day);
+
+# %% [markdown]
+# Every sheet cut that day, in the order the machine cut it. The coloured
+# band above each sheet matches the timeline: it shows which re-plan laid
+# the sheet out. Sheets laid out at a later re-plan include the orders that
+# arrived since the previous one. Colours follow the same scheme: red
+# waste, light-blue parts, thick outlines for parts that finish after their
+# order's due time.
+
+# %%
+viz.plot_day_sheets(day);
 
 # %% [markdown]
 # ### When to stop each re-plan
